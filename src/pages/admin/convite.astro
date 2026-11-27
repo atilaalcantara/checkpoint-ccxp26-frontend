@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import assets from '../../assets/official-assets.json';
+import '../../styles/admin.css';
+---
+<BaseLayout title="Convite de passkey — Checkpoint CCXP26" description="Cadastrar passkey administrativa">
+  <main id="conteudo" class="admin">
+    <section class="login">
+      <img class="login-logo pixel" src={assets.logo.avif} alt="Checkpoint CCXP26" />
+      <div class="login-card">
+        <p class="eyebrow">CONVITE ADMINISTRATIVO</p>
+        <h1>Criar passkey</h1>
+        <p>Crie uma passkey neste dispositivo para acessar a conta administrativa compartilhada.</p>
+        <button class="primary login-button" type="button" data-register>Criar passkey</button>
+        <p class="form-status" role="status" data-status></p>
+        <a href="/admin/">Ir para o painel</a>
+      </div>
+    </section>
+  </main>
+  <script>import '../../scripts/passkey-invite';</script>
+</BaseLayout>

@@ -25,6 +25,14 @@ export async function passkeyLogin() {
   await request('/auth/passkey/verify','POST',{ id:credential.id, rawId:encode(credential.rawId), type:credential.type, clientExtensionResults:credential.getClientExtensionResults(), response:{ clientDataJSON:encode(response.clientDataJSON), authenticatorData:encode(response.authenticatorData), signature:encode(response.signature), userHandle:encode(response.userHandle) } });
   await getCsrf();
 }
+export async function registerPasskey(token: string) {
+  const options = await request<Omit<PublicKeyCredentialCreationOptions,'challenge'|'user'|'excludeCredentials'> & { challenge:string; user:{id:string;name:string;displayName:string}; excludeCredentials?:{id:string;type:PublicKeyCredentialType;transports?:AuthenticatorTransport[]}[] }>('/passkeys/invite/register/options','POST',{token});
+  const publicKey = { ...options, challenge:decode(options.challenge), user:{...options.user,id:decode(options.user.id)}, excludeCredentials:options.excludeCredentials?.map(item => ({...item,id:decode(item.id)})) };
+  const credential = await navigator.credentials.create({publicKey}) as PublicKeyCredential | null;
+  if (!credential) throw new Error('A criação da passkey não foi concluída.');
+  const response = credential.response as AuthenticatorAttestationResponse;
+  await request('/passkeys/invite/register/verify','POST',{id:credential.id,rawId:encode(credential.rawId),type:credential.type,clientExtensionResults:credential.getClientExtensionResults(),response:{clientDataJSON:encode(response.clientDataJSON),attestationObject:encode(response.attestationObject),transports:response.getTransports?.()}});
+}
 export { request };
 export async function passkeyRegister() {
   const options = await request<Omit<PublicKeyCredentialCreationOptions,'challenge'|'user'|'excludeCredentials'> & {challenge:string;user:Omit<PublicKeyCredentialUserEntity,'id'> & {id:string};excludeCredentials?:{id:string;type:PublicKeyCredentialType;transports?:AuthenticatorTransport[]}[]}>('/passkeys/register/options','POST');

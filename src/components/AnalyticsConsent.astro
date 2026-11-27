@@ -10,7 +10,7 @@
   import '../scripts/analytics';
 </script>
 <style>
-  .analytics-consent { position:fixed; z-index:100; inset:auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 20px; max-width:720px; margin-inline:auto; padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-xl); background:var(--color-surface); color:var(--color-text); box-shadow:var(--shadow-lift); font:14px/1.45 var(--font-ui); }
+  .analytics-consent { position:fixed; z-index:1000; inset:auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 20px; max-width:720px; margin-inline:auto; padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-xl); background:var(--color-surface); color:var(--color-text); box-shadow:var(--shadow-lift); font:14px/1.45 var(--font-ui); }
   .analytics-consent[hidden] { display:none; }
   .analytics-consent p { flex:1 1 300px; margin:0; }
   .analytics-consent a { color:var(--color-olive-deep); }
@@ -18,7 +18,7 @@
   .analytics-consent button { min-height:44px; padding:8px 14px; border:1px solid var(--color-border); border-radius:var(--radius-pill); background:var(--color-surface); color:var(--color-text); font:600 14px var(--font-ui); cursor:pointer; }
   .analytics-consent button[data-analytics-choice="accepted"] { background:var(--fill-button); color:var(--color-on-primary); }
   .analytics-consent button:focus-visible { outline:3px solid var(--color-focus); outline-offset:2px; }
-  .analytics-settings { position:fixed; z-index:90; right:max(12px, env(safe-area-inset-right)); bottom:max(12px, env(safe-area-inset-bottom)); min-height:44px; display:grid; place-items:center; padding:0 14px; border:1px solid var(--color-border); border-radius:var(--radius-pill); background:var(--color-surface); color:var(--color-text); box-shadow:var(--shadow-lift); font:600 12px var(--font-ui); text-decoration:none; }
+  .analytics-settings { position:fixed; z-index:1000; right:max(12px, env(safe-area-inset-right)); bottom:max(12px, env(safe-area-inset-bottom)); min-height:44px; display:grid; place-items:center; padding:0 14px; border:1px solid var(--color-border); border-radius:var(--radius-pill); background:var(--color-surface); color:var(--color-text); box-shadow:var(--shadow-lift); font:600 12px var(--font-ui); text-decoration:none; }
   .analytics-settings[hidden] { display:none; }
   .analytics-settings:focus-visible { outline:3px solid var(--color-focus); outline-offset:2px; }
 </style>

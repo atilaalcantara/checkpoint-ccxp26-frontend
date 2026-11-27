@@ -38,7 +38,11 @@ jobs:
           context: .
           platforms: linux/arm64
           push: ${{ github.event_name == 'push' }}
-          build-args: PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+          build-args: |
+            PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+            PUBLIC_ANALYTICS_ENABLED=true
+            PUBLIC_ANALYTICS_ENV=prd
+            PUBLIC_POSTHOG_TOKEN=${{ vars.POSTHOG_PROJECT_TOKEN }}
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
