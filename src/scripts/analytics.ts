@@ -15,6 +15,7 @@ function capture(name: string, properties: Record<string, string | number | bool
 async function enableAnalytics() {
   if (!enabled || client || loading) return loading;
   loading = import('posthog-js').then(({ default: posthog }) => {
+    if (localStorage.getItem(consentKey) !== 'accepted') { loading = null; return; }
     const environment = import.meta.env.PUBLIC_ANALYTICS_ENV;
     posthog.init(import.meta.env.PUBLIC_POSTHOG_TOKEN, {
       api_host: 'https://us.i.posthog.com',
@@ -36,6 +37,10 @@ async function enableAnalytics() {
       before_send: event => sanitizeAnalyticsEvent(event, environment),
     });
     client = posthog;
+    if (posthog.has_opted_out_capturing()) {
+      posthog.opt_in_capturing();
+      capture('$pageview');
+    }
     document.addEventListener('click', event => {
       if (!(event.target instanceof Element)) return;
       const target = event.target.closest('a, button');
