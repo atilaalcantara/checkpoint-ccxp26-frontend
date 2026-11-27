@@ -59,15 +59,18 @@ html body { overflow: visible; overflow-x: clip; background: transparent; }
 @supports (animation-timeline: view()) and (view-timeline: --intro block) and (animation-range: contain) {
   @media (prefers-reduced-motion: no-preference) {
     .story-on .story-track { view-timeline: --intro block; }
-    .story-on .scene-box { animation: scene-shift linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .camera { animation: scene-zoom linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .scene { animation: scene-fade linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .plate { animation: plate-lift linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .plate::before { animation: arrow-up linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .plate::after { animation: arrow-down linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .identity { animation: identity-exit linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .scroll-hint { animation: hint-exit linear both; animation-timeline: --intro; animation-range: contain; }
-    .story-on .clouds { animation: clouds-move linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .scene-box { animation: scene-shift linear both; }
+    .story-on .camera { animation: scene-zoom linear both; }
+    .story-on .scene { animation: scene-fade linear both; }
+    .story-on .plate { animation: plate-lift linear both; }
+    .story-on .plate::before { animation: arrow-up linear both; }
+    .story-on .plate::after { animation: arrow-down linear both; }
+    .story-on .identity { animation: identity-exit linear both; }
+    .story-on .scroll-hint { animation: hint-exit linear both; }
+    .story-on .clouds { animation: clouds-move linear both; }
+    .story-on .scene-box, .story-on .camera, .story-on .scene, .story-on .plate,
+    .story-on .plate::before, .story-on .plate::after, .story-on .identity,
+    .story-on .scroll-hint, .story-on .clouds { animation-timeline: --intro; animation-range: contain; }
     @keyframes scene-shift {
       0%, 10% { transform: translate3d(-50%, 0, 0); animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); }
       62%, 100% { transform: translate3d(-50%, calc(-1 * var(--shift, 0px)), 0); }
