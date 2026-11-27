@@ -2,6 +2,7 @@ import { api, ApiError, type AssignedPoll } from './api';
 import { getParticipation, refreshParticipation } from './participation';
 import { showConfirmedXP } from './community-xp';
 import { createResultsRanking, type PollResult } from './results-ranking';
+import { analytics } from './analytics';
 
 const stage = document.querySelector<HTMLElement>('[data-quiz-stage]');
 const live = document.querySelector<HTMLElement>('[data-quiz-live]');
@@ -37,6 +38,7 @@ async function load() {
 }
 async function vote(poll: AssignedPoll, optionId: string, keyboard: boolean) {
   if (busy) return;
+  analytics.voteStarted();
   busy = true;
   stage?.querySelectorAll<HTMLButtonElement>('button').forEach(node => { node.disabled = true; });
   announce('Enviando resposta…');
@@ -44,9 +46,11 @@ async function vote(poll: AssignedPoll, optionId: string, keyboard: boolean) {
   try {
     const result = await api.vote(poll.id, optionId);
     confirmed = true;
+    analytics.voteCompleted();
     showConfirmedXP(result.awardedXp);
   } catch (e) {
     if (e instanceof ApiError && e.code !== 'ALREADY_VOTED') {
+      analytics.error('poll', e.code);
       busy = false; error(e.message); return;
     }
   }
@@ -54,6 +58,7 @@ async function vote(poll: AssignedPoll, optionId: string, keyboard: boolean) {
     const state = await refreshParticipation();
     const answer = state.polls.find(item => item.id === poll.id)?.answerOptionId;
     if (!answer) {
+      analytics.error('participation', confirmed ? 'vote_confirmation_missing' : 'vote_unconfirmed');
       busy = false;
       error(confirmed ? 'Resposta recebida; não foi possível atualizar a participação. Tente consultar novamente.' : 'Ainda não foi possível confirmar sua resposta. Consulte novamente antes de tentar outra opção.');
       return;
@@ -61,6 +66,7 @@ async function vote(poll: AssignedPoll, optionId: string, keyboard: boolean) {
     currentId = null; busy = false; render();
     if (keyboard && !state.resultsUnlocked) stage?.querySelector<HTMLButtonElement>('[data-quiz-option]')?.focus({ preventScroll: true });
   } catch {
+    analytics.error('participation', 'confirmation_failed');
     busy = false; error('Não foi possível confirmar sua resposta. Tente consultar novamente.');
   }
 }
