@@ -14,7 +14,8 @@
     "prepare:demo-photos": "node scripts/prepare-demo-photos.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.7"
+    "astro": "^7.4.7",
+    "posthog-js": "^1.455.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

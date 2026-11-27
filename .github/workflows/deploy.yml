@@ -3,7 +3,7 @@ name: CI/CD
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, homologacao]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,14 +15,34 @@ permissions:
 
 env:
   IMAGE: ghcr.io/atilaalcantara/checkpoint-web
-  SSH_TARGET: deploy@oracle.atilaalcantara.com
-  # Chave publica do servidor (nao e segredo): ssh-keyscan -t ed25519 oracle.atilaalcantara.com
   KNOWN_HOST: oracle.atilaalcantara.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOyLkQWog66Y5uXF5pBwM0Q5WsggzfB8P9KB/Rgx788e
 
 jobs:
-  deploy:
+  validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64
+          push: false
+          build-args: |
+            PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+            PUBLIC_ANALYTICS_ENABLED=false
+            PUBLIC_ANALYTICS_ENV=
+            PUBLIC_POSTHOG_TOKEN=
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    environment: ${{ github.ref_name == 'homologacao' && 'homologation' || 'production' }}
     steps:
       - uses: actions/checkout@v5
       - uses: docker/setup-buildx-action@v3
@@ -32,20 +52,34 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      # Em PR so valida o build (astro check + build); na main tambem publica.
       - uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/arm64
           push: ${{ github.event_name == 'push' }}
-          build-args: PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+          build-args: |
+            PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+            PUBLIC_ANALYTICS_ENABLED=${{ github.ref_name == 'homologacao' && 'true' || 'false' }}
+            PUBLIC_ANALYTICS_ENV=${{ github.ref_name == 'homologacao' && 'hlg' || 'prd' }}
+            PUBLIC_POSTHOG_TOKEN=${{ vars.POSTHOG_PROJECT_TOKEN }}
           tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
-            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.ref_name == 'homologacao' && format('hlg-{0}', github.sha) || github.sha }}
+            ${{ env.IMAGE }}:${{ github.ref_name == 'homologacao' && 'hlg' || 'latest' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Deploy via SSH
-        if: github.event_name == 'push'
+      - name: Deploy HLG via restricted SSH dispatcher
+        if: github.ref_name == 'homologacao'
+        env:
+          SSH_KEY: ${{ secrets.HLG_DEPLOY_SSH_KEY }}
+          SSH_USER: ${{ vars.HLG_SSH_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$SSH_USER@oracle.atilaalcantara.com" deploy-web "$IMAGE:hlg-$GITHUB_SHA"
+      - name: Deploy PRD via existing SSH flow
+        if: github.ref_name == 'main'
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
@@ -53,7 +87,7 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$SSH_TARGET" bash -s -- "$IMAGE:$GITHUB_SHA" <<'REMOTE'
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes deploy@oracle.atilaalcantara.com bash -s -- "$IMAGE:$GITHUB_SHA" <<'REMOTE'
           set -euo pipefail
           IMG="$1"
           docker pull "$IMG"
@@ -68,8 +102,17 @@ jobs:
           docker logs --tail 50 checkpoint-web
           exit 1
           REMOTE
+      - name: External HLG web and same-origin API health
+        if: github.ref_name == 'homologacao'
+        run: |
+          for path in / /api/v1/site-status; do
+            curl --fail --silent --show-error --output /dev/null \
+              --retry 12 --retry-all-errors --retry-delay 5 --retry-max-time 180 \
+              --connect-timeout 10 --max-time 15 \
+              "https://ccxp26-hlg.atilaalcantara.com$path"
+          done
       - name: External production web and same-origin API health
-        if: github.event_name == 'push'
+        if: github.ref_name == 'main'
         run: |
           for path in / /api/v1/site-status; do
             curl --fail --silent --show-error --output /dev/null \

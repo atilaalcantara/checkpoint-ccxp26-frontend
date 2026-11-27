@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const contact = import.meta.env.PUBLIC_PRIVACY_EMAIL ?? '';
+const analyticsEnabled = import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' &&
+  (import.meta.env.PUBLIC_ANALYTICS_ENV === 'hlg' || import.meta.env.PUBLIC_ANALYTICS_ENV === 'prd') &&
+  Boolean(import.meta.env.PUBLIC_POSTHOG_TOKEN);
 ---
 
 <BaseLayout title="Privacidade — Checkpoint CCXP26" description="Como tratamos as fotos e os dados enviados no Checkpoint CCXP26.">
@@ -9,15 +12,25 @@ const contact = import.meta.env.PUBLIC_PRIVACY_EMAIL ?? '';
     <h1>Aviso de privacidade</h1>
     <p>Este é um projeto de um casal para interagir com quem visita a CCXP. Coletamos o mínimo necessário.</p>
 
+    {analyticsEnabled && <section class="privacy-analytics" aria-labelledby="analytics-title">
+      <h2 id="analytics-title">Analytics opcionais</h2>
+      <p>Com sua autorização, usamos o PostHog Cloud (Estados Unidos) para contar acessos, sessões e dispositivos e entender, em conjunto, quais etapas e ações são usadas. O PostHog gera um identificador pseudônimo para suas métricas, separado do identificador de participação: não o ligamos a votos nem a envios de fotos. Não enviamos nome, contato, textos de interface, respostas, mensagens, fotos ou metadados de arquivos. O serviço recebe dados técnicos da conexão; a coleta de IP e geolocalização deve permanecer desativada nas configurações do projeto. A escolha fica salva neste navegador e pode ser alterada aqui a qualquer momento.</p>
+      <div class="privacy-analytics-actions">
+        <button type="button" data-ph-no-autocapture data-analytics-choice="accepted">Aceitar analytics</button>
+        <button type="button" data-ph-no-autocapture data-analytics-choice="rejected">Recusar / retirar consentimento</button>
+      </div>
+    </section>}
+
     <h2>O que coletamos</h2>
     <ul>
       <li><strong>Fotografia</strong>, apenas se você decidir enviar uma.</li>
       <li><strong>Respostas das enquetes</strong>, de forma anônima.</li>
-      <li><strong>Um identificador aleatório</strong> guardado no seu navegador (localStorage), usado só para evitar votos e fotos repetidos. Não contém nome, e-mail, telefone nem localização, e não usamos cookies de rastreamento ou analytics.</li>
+      <li><strong>Um identificador aleatório de participação</strong> guardado no seu navegador (localStorage), usado só para evitar votos e fotos repetidos. Não contém nome, e-mail, telefone nem localização.</li>
+      {analyticsEnabled && <li><strong>Dados de analytics opcionais</strong>, somente se você aceitar: acessos, sessões, tipo de dispositivo e eventos de uso agregáveis, enviados ao PostHog Cloud. Não os associamos à identificação de participação.</li>}
     </ul>
 
     <h2>Para que usamos</h2>
-    <p>As fotos servem para formar o álbum do projeto e, após o evento, podem ser usadas em material impresso do casal. As respostas servem para exibir os resultados das enquetes.</p>
+    <p>As fotos servem para formar o álbum do projeto e, após o evento, podem ser usadas em material impresso do casal. As respostas servem para exibir os resultados das enquetes. {analyticsEnabled && 'Os analytics opcionais servem para compreender o uso e melhorar a experiência; não são necessários para participar.'}</p>
 
     <h2>Fotos podem aparecer publicamente</h2>
     <p>Uma versão reduzida da sua foto pode ser exibida para qualquer visitante do site, logo após o envio. Não enviamos nem exibimos seu nome. Os metadados da imagem (como localização e data) são removidos da versão exibida publicamente.</p>
@@ -44,5 +57,10 @@ const contact = import.meta.env.PUBLIC_PRIVACY_EMAIL ?? '';
   .privacy h1 { font-size: 28px; margin: var(--space-4) 0; }
   .privacy h2 { font-size: 18px; margin: var(--space-5) 0 var(--space-2); }
   .privacy a { color: var(--color-olive-deep, inherit); }
+  .privacy-analytics { padding:16px; border:var(--stroke); border-radius:var(--radius-xl); background:var(--color-surface); }
+  .privacy-analytics h2 { margin-top:0; }
+  .privacy-analytics-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .privacy-analytics button { min-height:44px; padding:8px 14px; border:1px solid var(--color-border); border-radius:var(--radius-pill); background:var(--color-surface); color:var(--color-text); font:600 14px var(--font-ui); cursor:pointer; }
+  .privacy-analytics button:focus-visible { outline:3px solid var(--color-focus); outline-offset:2px; }
   .privacy-back { display: inline-block; min-height: 44px; line-height: 44px; }
 </style>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import uiFont from '../assets/fonts/inter-latin-variable.woff2?url';
 import SiteGate from '../components/SiteGate.astro';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 
 interface Props {
   title: string;
@@ -10,6 +11,9 @@ interface Props {
 }
 
 const { title, description, siteStatus = false } = Astro.props;
+const analyticsEnabled = import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' &&
+  (import.meta.env.PUBLIC_ANALYTICS_ENV === 'hlg' || import.meta.env.PUBLIC_ANALYTICS_ENV === 'prd') &&
+  Boolean(import.meta.env.PUBLIC_POSTHOG_TOKEN) && !Astro.url.pathname.startsWith('/admin');
 ---
 
 <!doctype html>
@@ -29,5 +33,6 @@ const { title, description, siteStatus = false } = Astro.props;
     {siteStatus ? <div data-site-content inert><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><slot /></div> : <><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><slot /></>}
     {siteStatus && <SiteGate />}
     {siteStatus && <script>import '../scripts/site-status';</script>}
+    {analyticsEnabled && <AnalyticsConsent />}
   </body>
 </html>

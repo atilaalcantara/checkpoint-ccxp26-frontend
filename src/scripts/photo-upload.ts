@@ -3,6 +3,7 @@ import { api, ApiError } from './api';
 import { getParticipation, refreshParticipation, subscribeParticipation } from './participation';
 import { showConfirmedXP } from './community-xp';
 import { openPhotoViewer, type ViewerPhoto } from './photo-viewer';
+import { analytics } from './analytics';
 
 const trigger = document.querySelector<HTMLButtonElement>('[data-photo-trigger]');
 const gallery = document.querySelector<HTMLButtonElement>('[data-photo-gallery]');
@@ -33,7 +34,7 @@ async function refreshRecent() {
     valid.forEach((photo, index) => {
       const item = document.createElement('div'); item.className = `fan-item fan-item--${valid.length === 1 ? 'center' : valid.length === 2 ? (index ? 'right' : 'left') : ['left', 'center', 'right'][index]}`;
       const action = document.createElement('button'); action.type = 'button'; action.className = 'photo-fan-button'; action.setAttribute('aria-label', `Abrir foto ${index + 1} de ${valid.length}`);
-      action.addEventListener('click', () => openPhotoViewer(viewerPhotos, index, action));
+      action.addEventListener('click', () => { analytics.photoOpened(); openPhotoViewer(viewerPhotos, index, action); });
       const frame = document.createElement('div'); frame.className = 'polaroid';
       const picture = document.createElement('img'); picture.className = 'polaroid-photo'; picture.src = viewerPhotos[index].src; picture.alt = photo.alt;
       const overlay = document.createElement('img'); overlay.className = 'polaroid-frame'; overlay.src = assets.polaroidFrame.src; overlay.alt = '';
@@ -131,8 +132,8 @@ if (trigger && gallery && choices && input && camera && preview && image && crop
     }
     return false;
   }
-  trigger.addEventListener('click', () => { lastTrigger = trigger; camera.click(); });
-  gallery.addEventListener('click', () => { lastTrigger = gallery; input.click(); });
+  trigger.addEventListener('click', () => { analytics.photoSource('camera'); lastTrigger = trigger; camera.click(); });
+  gallery.addEventListener('click', () => { analytics.photoSource('gallery'); lastTrigger = gallery; input.click(); });
   const selectFile = (source: HTMLInputElement) => {
     const file = source.files?.[0]; if (!file) return;
     selectedFile = file;
@@ -149,7 +150,7 @@ if (trigger && gallery && choices && input && camera && preview && image && crop
   camera.addEventListener('change', () => selectFile(camera));
   clear.addEventListener('click', () => {
     if (busy) { cancelled = true; controller?.abort(); cancelWait?.(); status.textContent = 'Cancelando; verificando se uma foto foi salva…'; }
-    else { reset(); lastTrigger.focus({ preventScroll: true }); }
+    else { if (selectedFile) analytics.photoCancelled(); reset(); lastTrigger.focus({ preventScroll: true }); }
   });
   preview.addEventListener('cancel', event => {
     event.preventDefault();
@@ -166,25 +167,34 @@ if (trigger && gallery && choices && input && camera && preview && image && crop
       for (let attempt = 0; attempt < 3 && !cancelled; attempt++) {
         status.textContent = 'Enviando e processando sua foto…'; controller = new AbortController();
         try {
+          if (attempt === 0) analytics.photoStarted();
           const result = await api.photo(upload, controller.signal);
+          analytics.photoCompleted();
           showConfirmedXP(result.awardedXp); await refreshParticipation(); update(); void refreshRecent(); return;
         } catch (e) {
+          if (cancelled) {
+            if (await reconcile()) analytics.photoCompleted();
+            else analytics.photoCancelled();
+            return;
+          }
           if (e instanceof ApiError && e.code === 'PROCESSING_BUSY') {
             const value = e.retryAfter?.trim();
             const date = value ? Date.parse(value) : NaN;
             const seconds = value && /^\d+$/.test(value) ? Number(value) : Number.isFinite(date) ? Math.max(0, (date - Date.now()) / 1000) : 5;
             if (attempt < 2 && seconds <= 10 && !cancelled) { status.textContent = 'Processamento ocupado. Tentando novamente…'; await delay(seconds * 1000 + Math.random() * 1000); continue; }
             if (seconds > 10) { retryAt = Date.now() + seconds * 1000; setTimeout(() => { if (!busy && submit) submit.disabled = false; }, seconds * 1000); }
+            analytics.photoFailed(e.code);
             status.textContent = 'Processamento ocupado. Tente novamente mais tarde.'; return;
           }
-          if (e instanceof ApiError && e.code !== 'PHOTO_ALREADY_SUBMITTED' && (e.status < 500 || e.code === 'SERVICE_UNAVAILABLE')) { status.textContent = e.message; return; }
+          if (e instanceof ApiError && e.code !== 'PHOTO_ALREADY_SUBMITTED' && (e.status < 500 || e.code === 'SERVICE_UNAVAILABLE')) { analytics.photoFailed(e.code); analytics.error('photo', e.code); status.textContent = e.message; return; }
           status.textContent = 'Verificando se uma foto foi salva…';
-          if (!await reconcile()) status.textContent = 'Resultado desconhecido. Uma foto ainda pode estar sendo processada; tente verificar novamente mais tarde.';
+          if (await reconcile()) analytics.photoCompleted();
+          else { analytics.photoFailed('result_unknown'); analytics.error('photo', 'result_unknown'); status.textContent = 'Resultado desconhecido. Uma foto ainda pode estar sendo processada; tente verificar novamente mais tarde.'; }
           return;
         } finally { controller = null; }
       }
-      if (cancelled) status.textContent = 'Envio cancelado antes de uma nova tentativa.';
-    } catch (e) { status.textContent = e instanceof Error ? e.message : 'Não foi possível iniciar a participação.'; }
+      if (cancelled) { analytics.photoCancelled(); status.textContent = 'Envio cancelado antes de uma nova tentativa.'; }
+    } catch (e) { analytics.photoFailed('prepare_failed'); analytics.error('photo', 'prepare_failed'); status.textContent = e instanceof Error ? e.message : 'Não foi possível iniciar a participação.'; }
     finally { busy = false; submit.disabled = Date.now() < retryAt; clear.textContent = 'Escolher outra'; }
   });
   subscribeParticipation(update); update(); void refreshRecent();
