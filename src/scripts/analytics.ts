@@ -19,11 +19,7 @@ async function enableAnalytics() {
     posthog.init(import.meta.env.PUBLIC_POSTHOG_TOKEN, {
       api_host: 'https://us.i.posthog.com',
       defaults: '2026-08-30',
-      autocapture: {
-        dom_event_allowlist: ['click'],
-        element_allowlist: ['a', 'button'],
-        css_selector_ignorelist: ['.ph-no-autocapture', '[data-ph-no-autocapture]', '[data-analytics-exclude]'],
-      },
+      autocapture: false,
       mask_all_text: true,
       mask_all_element_attributes: true,
       capture_pageview: 'history_change',
@@ -40,6 +36,13 @@ async function enableAnalytics() {
       before_send: event => sanitizeAnalyticsEvent(event, environment),
     });
     client = posthog;
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const target = event.target.closest('a, button');
+      if (!target || target.closest('.ph-no-autocapture, [data-ph-no-autocapture], [data-analytics-exclude]')) return;
+      const section = target.closest<HTMLElement>('section[id]')?.id;
+      capture('ui_click', { element: target.localName, ...(section ? { section } : {}) });
+    }, { capture: true, passive: true });
     const seen = new Set<string>();
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
