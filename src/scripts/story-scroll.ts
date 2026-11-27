@@ -13,6 +13,11 @@ const stage = document.querySelector<HTMLElement>('[data-story-stage]');
 const chapters = [...document.querySelectorAll<HTMLElement>('.chapter')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
+if (story && !location.hash) {
+  history.scrollRestoration = 'manual';
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+
 function updateGuideState(): void {
   if (!story) return;
   const participation = getParticipation();
@@ -34,7 +39,6 @@ if (story && reduce.matches) {
 
 const clamp = (v: number, a = 0, b = 1): number => Math.min(b, Math.max(a, v));
 const smooth = (t: number): number => t * t * (3 - 2 * t);
-const easeOutBack = (t: number): number => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 const seg = (p: number, a: number, b: number): number => smooth(clamp((p - a) / (b - a)));
 
 // Imagens adiadas (SectionHeader) ativam perto da vista; o app original fazia o mesmo por tela.
@@ -67,18 +71,22 @@ if (story && track && stage && !reduce.matches) {
   let guideTimer = 0;
   const dockLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-dock-link]')];
   const guide = document.querySelector<HTMLElement>('[data-guide]');
+  const dots = document.querySelector<HTMLElement>('.dots');
   const guideText = document.querySelector<HTMLElement>('[data-guide-text]');
   const guideBubble = document.querySelector<HTMLElement>('[data-guide-bubble]');
   const guideKorok = document.querySelector<HTMLElement>('[data-guide-toggle] img');
+  const box = stage.querySelector<HTMLElement>('.scene-box');
+  const plate = stage.querySelector<HTMLElement>('.plate');
+  const chars = stage.querySelector<HTMLElement>('.character-stage');
+  let bubbleAnimation: Animation | undefined;
   // Frases já existentes no texto do app, uma por fase.
   const lines = ['Role para baixo e comece!', 'Toque no seu lado: +1 XP!', 'Mande uma foto: +2 XP!'];
 
   function openGuide(): void {
     if (!guide) return;
     guide.setAttribute('data-open', '');
-    guideBubble?.removeAttribute('data-pop');
-    void guideBubble?.offsetWidth;
-    guideBubble?.setAttribute('data-pop', '');
+    bubbleAnimation?.cancel();
+    bubbleAnimation = guideBubble?.animate([{ opacity: 0, transform: 'scale(.7) translateX(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34, 1.4, .64, 1)' });
     clearTimeout(guideTimer);
     guideTimer = window.setTimeout(() => guide.removeAttribute('data-open'), 4200);
   }
@@ -101,63 +109,72 @@ if (story && track && stage && !reduce.matches) {
   });
   // Primeira fala quando o Korok aparece no fim da cena.
   let intro = false;
+  let lastTint = '';
+  let lastGeometry = '';
+  let geometryDirty = true;
+  const nativeTimeline = CSS.supports('animation-timeline', 'view()') && CSS.supports('view-timeline', '--intro block') && CSS.supports('animation-range', 'contain');
 
   const update = (): void => {
     frame = 0;
     const rect = track.getBoundingClientRect();
     const span = Math.max(1, rect.height - innerHeight);
     const p = clamp(-rect.top / span);
+    const measurements = geometryDirty && box && plate && chars ? { boxTop: box.offsetTop, boxHeight: box.offsetHeight, plateTop: plate.offsetTop, plateHeight: plate.offsetHeight, charsHeight: chars.offsetHeight } : null;
+    geometryDirty = false;
+    let phase = 0;
+    chapters.forEach((c, i) => { if (c.getBoundingClientRect().top <= innerHeight * 0.5) phase = i + 1; });
 
     // Coreografia (progresso 0–1 da pista): abertura • dolly • retenção legível • saída
     const cam = seg(p, 0.1, 0.62);
-    const set = (k: string, v: number): void => story.style.setProperty(k, v.toFixed(4));
-    set('--cam', cam);
-    set('--lift', seg(p, 0.3, 0.62));
-    set('--logo', seg(p, 0.05, 0.28));
+    const set = (k: string, v: number): void => stage.style.setProperty(k, v.toFixed(4));
+    if (!nativeTimeline) {
+      set('--cam', cam);
+      set('--lift', seg(p, 0.3, 0.62));
+      set('--logo', seg(p, 0.05, 0.28));
+      set('--drift', p);
+    }
     // Medidas do estado final: a placa nunca passa do topo (-64px reservados p/ o botão "i").
-    const box = stage.querySelector<HTMLElement>('.scene-box');
-    const plate = stage.querySelector<HTMLElement>('.plate');
-    const chars = stage.querySelector<HTMLElement>('.character-stage');
-    if (box && plate && chars) {
-      const feet = box.offsetTop + box.offsetHeight * 0.94;
-      const H = chars.offsetHeight;
-      const zmax = Math.max(0, Math.min(0.32, (feet - H - plate.offsetHeight - 72) / H));
+    if (measurements) {
+      const { boxTop, boxHeight, plateTop, plateHeight, charsHeight: H } = measurements;
+      const feet = boxTop + boxHeight * 0.94;
+      const zmax = Math.max(0, Math.min(0.32, (feet - H - plateHeight - 72) / H));
       const head = feet - H * (1 + zmax);
-      const room = head - plate.offsetHeight - 8 - 64;
+      const room = head - plateHeight - 8 - 64;
       const shift = Math.max(0, Math.min(innerHeight * 0.1, room));
-      const natural = box.offsetTop - shift + plate.offsetTop;
-      const target = Math.max(head - shift - plate.offsetHeight - 8, 64);
-      story.style.setProperty('--zmax', zmax.toFixed(3));
-      story.style.setProperty('--shift', `${shift.toFixed(1)}px`);
-      story.style.setProperty('--lift-dist', `${(natural - target).toFixed(1)}px`);
+      const natural = boxTop - shift + plateTop;
+      const target = Math.max(head - shift - plateHeight - 8, 64);
+      const geometry = [zmax.toFixed(3), `${shift.toFixed(1)}px`, `${(natural - target).toFixed(1)}px`];
+      if (geometry.join(':') !== lastGeometry) {
+        stage.style.setProperty('--zmax', geometry[0]);
+        stage.style.setProperty('--shift', geometry[1]);
+        stage.style.setProperty('--lift-dist', geometry[2]);
+        lastGeometry = geometry.join(':');
+      }
     }
     const cap = seg(p, 0.6, 0.76);
-    set('--cap', cap);
-    set('--pop', easeOutBack(clamp((p - 0.6) / 0.16)));
-    set('--drift', p);
-    set('--hud', p < 0.5 ? 0 : seg(p, 0.5, 0.6));
+    guide?.style.setProperty('--cap', cap.toFixed(4));
+    dots?.style.setProperty('--hud', (p < 0.5 ? 0 : seg(p, 0.5, 0.6)).toFixed(4));
     if (!intro && p > 0.62) { intro = true; openGuide(); }
 
     // O céu vai do creme ao lilás conforme descemos pelos capítulos.
     const trackEnd = rect.bottom + scrollY;
-    root.style.setProperty('--tint', (clamp((scrollY - trackEnd + innerHeight) / (innerHeight * 2.4)) * 0.85).toFixed(3));
+    const tint = (clamp((scrollY - trackEnd + innerHeight) / (innerHeight * 2.4)) * 0.85).toFixed(3);
+    if (tint !== lastTint) { root.style.setProperty('--tint', tint); lastTint = tint; }
 
     // Fase ativa: a que ocupa o meio da tela. Alimenta doca e Korok.
-    let phase = 0;
-    chapters.forEach((c, i) => { if (c.getBoundingClientRect().top <= innerHeight * 0.5) phase = i + 1; });
     if (phase !== currentPhase) setPhase(phase);
 
     // Os passos só acontecem enquanto a câmera se move.
     const moved = Math.abs(scrollY - lastY) > 0.5;
     lastY = scrollY;
     if (moved && p > 0.1 && p < 0.64) {
-      stage.dataset.walking = '';
+      if (!stage.hasAttribute('data-walking')) stage.dataset.walking = '';
       clearTimeout(walkTimer);
       walkTimer = window.setTimeout(() => delete stage.dataset.walking, 160);
     }
   };
   // ── Paradas por fase ──────────────────────────────────────────────────────
-  // Parada direcional: depois que o scroll assenta entre duas fases, vai para a
+  // Parada direcional: ao soltar o dedo entre duas fases, vai para a
   // fase na direção do gesto (ou volta, se o gesto foi curto). Telas mais altas
   // que a janela rolam livres por dentro; só as transições são "imantadas".
   let touching = false;
@@ -165,6 +182,9 @@ if (story && track && stage && !reduce.matches) {
   let settleTimer = 0;
   let snapGeneration = 0;
   let direction = 1;
+  let touchStartY = 0;
+  let touchStartX = 0;
+  let touchStartScroll = 0;
   const stops = (): number[][] => {
     const vh = innerHeight;
     const trackTop = track.getBoundingClientRect().top + scrollY;
@@ -177,15 +197,15 @@ if (story && track && stage && !reduce.matches) {
     chapters.forEach((c, i) => { if (i < chapters.length - 1) gaps.push([tops[i] + c.offsetHeight - vh, tops[i + 1]]); });
     return gaps.filter(([a, b]) => b - a > 8);
   };
-  const settle = (): void => {
+  const settle = (fromSwipe = false): void => {
     if (touching || programmatic || document.querySelector('dialog[open]')) return;
-    const y = scrollY;
+    const y = fromSwipe && Math.abs(scrollY - touchStartScroll) <= 2 ? touchStartScroll + direction * 3 : scrollY;
     const gap = stops().find(([a, b]) => y > a + 2 && y < b - 2);
     if (!gap) return;
     const [a, b] = gap;
     // Uma intenção clara avança em ambos os sentidos, sem exigir meia tela.
     // Toques mínimos retornam à parada de origem; trechos longos não ficam presos.
-    const threshold = Math.min(120, (b - a) * 0.22);
+    const threshold = fromSwipe ? 0 : Math.min(120, (b - a) * 0.22);
     const target = direction > 0 ? (y - a >= threshold ? b : a) : (b - y >= threshold ? a : b);
     programmatic = true;
     const generation = ++snapGeneration;
@@ -200,9 +220,18 @@ if (story && track && stage && !reduce.matches) {
     requestAnimationFrame(watch);
   };
   const interruptSnap = (): void => { snapGeneration++; programmatic = false; clearTimeout(settleTimer); };
-  addEventListener('touchstart', () => { touching = true; interruptSnap(); }, { passive: true });
+  addEventListener('touchstart', event => { touching = true; touchStartY = event.touches[0]?.clientY ?? 0; touchStartX = event.touches[0]?.clientX ?? 0; touchStartScroll = scrollY; interruptSnap(); }, { passive: true });
   addEventListener('wheel', () => { if (programmatic) interruptSnap(); }, { passive: true });
-  addEventListener('touchend', () => { touching = false; settleTimer = window.setTimeout(settle, 160); }, { passive: true });
+  addEventListener('touchend', event => {
+    if (event.touches.length) return;
+    touching = false;
+    const delta = touchStartY - (event.changedTouches[0]?.clientY ?? touchStartY);
+    const horizontal = touchStartX - (event.changedTouches[0]?.clientX ?? touchStartX);
+    if (Math.abs(delta) > 12 && Math.abs(delta) > Math.abs(horizontal)) {
+      direction = delta > 0 ? 1 : -1;
+      requestAnimationFrame(() => settle(true));
+    }
+  }, { passive: true });
   addEventListener('touchcancel', () => { touching = false; clearTimeout(settleTimer); settleTimer = window.setTimeout(settle, 170); }, { passive: true });
   addEventListener('scroll', () => {
     const d = scrollY - lastScrollY;
@@ -218,7 +247,9 @@ if (story && track && stage && !reduce.matches) {
 
   const schedule = (): void => { if (!frame) frame = requestAnimationFrame(update); };
   addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule, { passive: true });
+  addEventListener('resize', () => { geometryDirty = true; schedule(); }, { passive: true });
+  const resizeObserver = new ResizeObserver(() => { geometryDirty = true; schedule(); });
+  [stage, box, plate, chars].forEach(element => { if (element) resizeObserver.observe(element); });
   update();
 
   // Abertura: o logo cai, Juh e Átila entram em sequência (ease-out-back curto).

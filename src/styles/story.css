@@ -13,12 +13,12 @@
 html { background: color-mix(in srgb, var(--color-bg) calc((1 - var(--tint, 0)) * 100%), var(--color-lavender)); }
 html body { overflow: visible; overflow-x: clip; background: transparent; }
 
-.story { position: relative; --cam: 0; --walk: 0; --logo: 0; --cap: 0; --pop: 0; --hud: 1; --drift: 0; }
+.story { position: relative; }
 .story main { display: block; outline: none; }
 
 /* ───────────── Capítulo 1: pista + palco fixo ───────────── */
 .story-track { position: relative; }
-.story-stage { position: relative; isolation: isolate; overflow: clip; height: 100svh; min-height: 480px; }
+.story-stage { --cam: 0; --logo: 0; --drift: 0; position: relative; isolation: isolate; overflow: clip; height: 100svh; min-height: 480px; }
 .story-on .story-track { height: 300svh; }
 .story-on .story-stage { position: sticky; top: 0; }
 
@@ -53,6 +53,46 @@ html body { overflow: visible; overflow-x: clip; background: transparent; }
     linear-gradient(to bottom, transparent, #000 var(--space-6), #000 calc(100% - var(--space-20)), transparent);
   mask-composite: intersect;
   opacity: calc(1 - var(--cam) * .16);
+  will-change: opacity;
+}
+
+@supports (animation-timeline: view()) and (view-timeline: --intro block) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-on .story-track { view-timeline: --intro block; }
+    .story-on .scene-box { animation: scene-shift linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .camera { animation: scene-zoom linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .scene { animation: scene-fade linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .plate { animation: plate-lift linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .plate::before { animation: arrow-up linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .plate::after { animation: arrow-down linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .identity { animation: identity-exit linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .scroll-hint { animation: hint-exit linear both; animation-timeline: --intro; animation-range: contain; }
+    .story-on .clouds { animation: clouds-move linear both; animation-timeline: --intro; animation-range: contain; }
+    @keyframes scene-shift {
+      0%, 10% { transform: translate3d(-50%, 0, 0); animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); }
+      62%, 100% { transform: translate3d(-50%, calc(-1 * var(--shift, 0px)), 0); }
+    }
+    @keyframes scene-zoom {
+      0%, 10% { transform: scale(1); animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); }
+      62%, 100% { transform: scale(calc(1 + var(--zmax, .32))); }
+    }
+    @keyframes scene-fade {
+      0%, 10% { opacity: 1; animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); }
+      62%, 100% { opacity: .84; }
+    }
+    @keyframes plate-lift {
+      0%, 30% { transform: translate3d(-50%, 0, 0); animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); }
+      62%, 100% { transform: translate3d(-50%, calc(-1 * var(--lift-dist, -120px)), 0); }
+    }
+    @keyframes arrow-up { 0%, 30% { opacity: 1; animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); } 46%, 100% { opacity: 0; } }
+    @keyframes arrow-down { 0%, 46% { opacity: 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); } 62%, 100% { opacity: 1; } }
+    @keyframes identity-exit {
+      0%, 5% { opacity: 1; transform: translate3d(-50%, 0, 0); animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); }
+      28%, 100% { opacity: 0; transform: translate3d(-50%, -46px, 0); }
+    }
+    @keyframes hint-exit { 0%, 5% { opacity: 1; } 28%, 100% { opacity: 0; } }
+    @keyframes clouds-move { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+  }
 }
 
 .character-stage { position: absolute; inset-inline: 0; bottom: 6%; height: var(--character-height); display: flex; align-items: flex-end; justify-content: center; }
@@ -111,7 +151,7 @@ html body { overflow: visible; overflow-x: clip; background: transparent; }
 }
 .story[data-phase="1"][data-poll-complete] .guide,
 .story[data-phase="2"][data-photo-submitted] .guide { display: none; }
-.story-on .guide { opacity: min(1, var(--cap) * 2); transform: translate3d(0, calc((1 - var(--cap)) * 24px), 0); }
+.story-on .guide { opacity: min(1, var(--cap, 0) * 2); transform: translate3d(0, calc((1 - var(--cap, 0)) * 24px), 0); }
 .guide-korok { pointer-events: auto; flex: none; width: 52px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .guide-korok img { width: auto; height: 100%; transform-origin: 50% 100%; filter: drop-shadow(0 3px 0 rgb(59 33 22 / 18%)); }
 .guide-korok:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 12px; }
@@ -124,8 +164,6 @@ html body { overflow: visible; overflow-x: clip; background: transparent; }
 .guide-bubble::before { content: ''; position: absolute; left: -6px; bottom: 12px; width: 12px; height: 12px; border-left: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); background: var(--color-surface); transform: rotate(45deg); }
 .guide .greeting { color: var(--color-olive); font: italic 700 20px/1.1 var(--font-ui); text-shadow: 0 2px 0 rgb(88 117 27 / 14%); }
 .guide:not([data-open]) .guide-bubble { opacity: 0; transform: scale(.7) translateX(-8px); pointer-events: none; }
-.guide-bubble[data-pop] { animation: bubble-pop 420ms var(--ease-pop); }
-@keyframes bubble-pop { from { opacity: 0; transform: scale(.7) translateX(-8px); } to { opacity: 1; transform: none; } }
 
 /* ───────────── Capítulos 2 e 3 (componentes existentes, página inteira rola) ───────────── */
 .chapter { position: relative; min-height: 100svh; display: flex; flex-direction: column; }
@@ -159,6 +197,7 @@ html body { overflow: visible; overflow-x: clip; background: transparent; }
   .brand { width: min(70%, 190px); }
   .subtitle { margin-top: 2px; font-size: 13px; line-height: 1.25; }
   .plate { top: auto; bottom: 6%; left: 100%; width: 170px; padding: 0; transform: translateX(8px); }
+  .story-on .plate { animation: none; }
   .plate::before, .plate::after { display: none; }
   .plate .level { font-size: 15px; }
   .scroll-hint { left: auto; right: var(--space-4); width: 30vw; }
@@ -170,7 +209,7 @@ html body { overflow: visible; overflow-x: clip; background: transparent; }
 }
 
 /* Pontos de fase (discretos, à direita): mostram onde você está. */
-.dots { position: fixed; z-index: 35; right: max(4px, env(safe-area-inset-right)); gap: 8px; top: 50%; display: grid; transform: translateY(-50%); opacity: var(--hud); }
-.dots a { display: block; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--color-olive-deep) 28%, transparent); transition: transform 280ms var(--ease-pop), background 200ms; position: relative; }
-.dots a::after { content: ''; position: absolute; inset: -10px; }
-.dots a[aria-current="page"] { background: var(--color-olive); transform: scale(1.4); }
+.dots { position: fixed; z-index: 35; right: max(0px, env(safe-area-inset-right)); top: 50%; display: grid; transform: translateY(-50%); opacity: var(--hud, 1); }
+.dots a { display: grid; place-items: center; width: 48px; height: 48px; }
+.dots a::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--color-olive-deep) 28%, transparent); transition: transform 280ms var(--ease-pop), background 200ms; }
+.dots a[aria-current="page"]::after { background: var(--color-olive); transform: scale(1.4); }

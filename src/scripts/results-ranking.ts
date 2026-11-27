@@ -105,9 +105,11 @@ export function createResultsRanking(initial: PollResult[], reduced: MediaQueryL
     if (!shouldAnimate) return Promise.resolve();
 
     const animations: Animation[] = [];
+    const endRects = new Map([...cards].filter(([id]) => nextVisible.has(id)).map(([id, card]) => [id, card.getBoundingClientRect()]));
+    const ghostRects = ghosts.map(ghost => ghost.getBoundingClientRect());
     for (const [id, card] of cards) {
       if (!nextVisible.has(id)) continue;
-      const end = card.getBoundingClientRect();
+      const end = endRects.get(id)!;
       const start = oldVisible.get(id);
       const oldIndex = oldOrder.indexOf(id);
       const newIndex = ordered.findIndex(result => result.question.id === id);
@@ -128,8 +130,8 @@ export function createResultsRanking(initial: PollResult[], reduced: MediaQueryL
       animations.push(animation);
       animation.finished.catch(() => {}).finally(() => { card!.style.zIndex = ''; });
     }
-    for (const ghost of ghosts) {
-      const animation = ghost.animate([{ transform: 'translateX(0) scale(1)', opacity: 1 }, { transform: `translateX(${visibleRect.right - ghost.getBoundingClientRect().left + 12}px) scale(.98)`, opacity: .7 }], { duration: 820, easing: 'cubic-bezier(.22,.7,.25,1)' });
+    for (const [index, ghost] of ghosts.entries()) {
+      const animation = ghost.animate([{ transform: 'translateX(0) scale(1)', opacity: 1 }, { transform: `translateX(${visibleRect.right - ghostRects[index].left + 12}px) scale(.98)`, opacity: .7 }], { duration: 820, easing: 'cubic-bezier(.22,.7,.25,1)' });
       animations.push(animation); animation.finished.catch(() => {}).finally(() => ghost.remove());
     }
     return Promise.all(animations.map(animation => animation.finished.catch(() => {}))).then(() => {});
