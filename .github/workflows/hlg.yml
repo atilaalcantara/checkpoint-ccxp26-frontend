@@ -30,6 +30,9 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_API_URL: ''
+          PUBLIC_ANALYTICS_ENABLED: 'true'
+          PUBLIC_ANALYTICS_ENV: hlg
+          PUBLIC_POSTHOG_TOKEN: ${{ vars.POSTHOG_PROJECT_TOKEN }}
       - run: bash -n deploy/hlg.sh
 
   deploy:
@@ -54,7 +57,11 @@ jobs:
           file: Dockerfile.hlg
           platforms: linux/arm64
           push: true
-          build-args: PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+          build-args: |
+            PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+            PUBLIC_ANALYTICS_ENABLED=true
+            PUBLIC_ANALYTICS_ENV=hlg
+            PUBLIC_POSTHOG_TOKEN=${{ vars.POSTHOG_PROJECT_TOKEN }}
           tags: |
             ${{ env.IMAGE }}:hlg-${{ github.sha }}
             ${{ env.IMAGE }}:hlg
