@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "edition": 2026,
+  "event": "Checkpoint CCXP26",
+  "period": {
+    "startInclusiveUtc": "2026-12-03T03:00:00Z",
+    "endExclusiveUtc": "2026-12-07T03:00:00Z",
+    "timezone": "America/Sao_Paulo"
+  },
+  "generatedAt": "2026-12-19T03:24:10.203Z",
+  "source": "PostgreSQL de producao (schema checkpoint), exportacao agregada somente leitura; progresso = GET /api/v1/progress com o site encerrado",
+  "application": {
+    "web": {
+      "tag": "ccxp26-event-web",
+      "commit": "a25c15b"
+    },
+    "api": {
+      "tag": "ccxp26-event-api",
+      "commit": "9c892d5"
+    }
+  },
+  "stats": {
+    "votes": 49,
+    "photos": 5,
+    "participationIds": 22,
+    "voteIds": 17,
+    "photoIds": 5,
+    "activeIds": 18,
+    "votesByDayLocal": {
+      "2026-12-04": 13,
+      "2026-12-05": 33,
+      "2026-12-06": 3
+    },
+    "photosByDayLocal": {
+      "2026-12-05": 5
+    },
+    "pollsTotal": 54,
+    "pollsWithVotes": 34,
+    "totalXp": 59
+  },
+  "limitations": [
+    "Identificadores de participacao sao pseudonimos do navegador, nao pessoas, e podem incluir testes do desenvolvedor.",
+    "Titulos e alternativas das enquetes refletem o estado do banco no encerramento; edicoes administrativas posteriores ao evento nao sao reconstruiveis.",
+    "Amostra pequena (no maximo 4 votos por enquete): nao e pesquisa de opiniao.",
+    "Fotos nao sao publicadas; apenas a contagem agregada."
+  ],
+  "files": {
+    "results.json": "a9848f23217e2c8888fc83f65b3026b8190244a6f1fb186a13577636b4344fa8",
+    "progress.json": "f9abd7c2b27750b09fc7c12fa584bb109dd19d47a1a6a320b68bef301167e844"
+  }
+}
