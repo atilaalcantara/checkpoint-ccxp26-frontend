@@ -5,7 +5,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 ARG PUBLIC_PRIVACY_EMAIL=
-ENV PUBLIC_MODE=archive PUBLIC_API_URL= PUBLIC_PRIVACY_EMAIL=$PUBLIC_PRIVACY_EMAIL
+# REQUIRE_PRIVACY_EMAIL: a pagina de privacidade nao pode sair sem canal de contato (verify-archive falha).
+ENV PUBLIC_MODE=archive PUBLIC_API_URL= PUBLIC_PRIVACY_EMAIL=$PUBLIC_PRIVACY_EMAIL REQUIRE_PRIVACY_EMAIL=1
 RUN npm run build:archive
 
 FROM nginx:1.27-alpine

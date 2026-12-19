@@ -24,3 +24,6 @@ Backups privados (NÃO versionados): `~/backups-private/ccxp26-20261219T032108Z/
 
 ## Referências Git
 `ccxp26-event-web` (a25c15b), `ccxp26-event-api` (9c892d5): código que operou no evento. `ccxp26-pre-archive-web` (7b413bb) e `ccxp26-pre-archive-api` (ac413ab): PRD antes do arquivamento.
+
+## Build manual no servidor (sem CI)
+`git archive HEAD | ssh thorin "docker build -f Dockerfile.archive --build-arg PUBLIC_PRIVACY_EMAIL=<email-publico> -t ghcr.io/atilaalcantara/checkpoint-web:archive-<sha> -"` (o build falha sem o e-mail). Troca: `docker stop checkpoint-web && docker rename checkpoint-web checkpoint-web-prev && docker run ... --name checkpoint-web ...` + `docker exec nginx-proxy nginx -s reload`.

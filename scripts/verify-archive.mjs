@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 const dir = new URL('../public/archive/ccxp26/', import.meta.url);
 const fail = message => { console.error(`SNAPSHOT INVALIDO: ${message}`); process.exit(1); };
 const read = file => readFile(new URL(file, dir), 'utf8').catch(() => fail(`arquivo ausente: public/archive/ccxp26/${file}`));
+if (process.env.REQUIRE_PRIVACY_EMAIL && !process.env.PUBLIC_PRIVACY_EMAIL) fail('PUBLIC_PRIVACY_EMAIL vazio: a pagina de privacidade ficaria sem contato');
 const manifest = JSON.parse(await read('manifest.json'));
 const texts = {};
 for (const [file, expected] of Object.entries(manifest.files)) {
