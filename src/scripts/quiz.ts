@@ -121,7 +121,9 @@ async function refreshResults() {
       counts: [item.options[0].votes, item.options[1].votes], total: item.totalVotes,
     }));
     ranking?.update(snapshot);
-    if (resultStatus) resultStatus.textContent = snapshot.length ? 'Atualizado periodicamente.' : 'Ainda não há resultados.';
+    if (resultStatus) resultStatus.textContent = !snapshot.length ? 'Ainda não há resultados.'
+      : import.meta.env.PUBLIC_MODE === 'archive' ? `Resultado final da CCXP26: ${snapshot.reduce((sum, item) => sum + item.total, 0)} votos registrados em ${snapshot.length} enquetes. Amostra pequena: não é uma pesquisa de opinião.`
+      : 'Atualizado periodicamente.';
   } catch {
     if (resultStatus) resultStatus.textContent = 'Não foi possível atualizar; os resultados exibidos podem estar desatualizados.';
   } finally {

@@ -1,0 +1,21 @@
+---
+// Edição encerrada: nenhuma foto é exibida (o consentimento original cobria o evento e o álbum, não um acervo público permanente).
+import assets from '../assets/official-assets.json';
+import manifest from '../../public/archive/ccxp26/manifest.json';
+import SectionHeader from './SectionHeader.astro';
+---
+
+<div class="fotos-screen page-container">
+  <SectionHeader icon={assets.cameraFotos} title="Fotos" subtitle="As fotos continuam só no nosso álbum." titleId="photos-title" />
+  <div class="section-content archived-photos">
+    <img class="archived-korok" src={assets.korokEnded.avif} width={assets.korokEnded.width} height={assets.korokEnded.height} alt="" aria-hidden="true" decoding="async" />
+    <p><strong>{manifest.stats.photos} fotos</strong> foram enviadas durante a CCXP26. Por privacidade, elas não ficam expostas aqui: o plano é guardá-las no álbum do casal.</p>
+  </div>
+</div>
+
+<style>
+  .fotos-screen { display: flex; flex-direction: column; min-height: 100%; }
+  .archived-photos { display: grid; justify-items: center; align-content: center; gap: var(--space-4); text-align: center; flex: 1; }
+  .archived-korok { width: min(160px, 40cqw); height: auto; }
+  .archived-photos p { margin: 0; max-width: 32ch; line-height: 1.5; }
+</style>

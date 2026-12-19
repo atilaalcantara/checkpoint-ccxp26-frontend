@@ -2,15 +2,16 @@
 import assets from '../assets/official-assets.json';
 import SectionHeader from './SectionHeader.astro';
 import QuizCard from './QuizCard.astro';
+const archive = import.meta.env.PUBLIC_MODE === 'archive';
 ---
 
 <div class="enquete-screen page-container">
   <SectionHeader
     icon={assets.enqueteIcon}
     title="Enquete"
-    subtitle="Ajude a gente a resolver as discussões do casal!"
+    subtitle={archive ? 'Veja como a galera votou durante a CCXP26.' : 'Ajude a gente a resolver as discussões do casal!'}
     titleId="poll-title"
-    reward="+1 XP por resposta"
+    reward={archive ? undefined : '+1 XP por resposta'}
   />
 
   <div class="quiz-wrap section-content">

@@ -13,6 +13,12 @@ export default defineConfig({
         const characters = new URL('assets/characters/', dir);
         const names = await readdir(characters).catch(() => []);
         const demo = new URL('assets/demo/', dir);
+        // Edição arquivada: nada de painel administrativo nem de convite no artefato público.
+        if (process.env.PUBLIC_MODE === 'archive') {
+          await rm(new URL('admin/', dir), { recursive: true, force: true });
+          const bundles = new URL('_astro/', dir);
+          await Promise.all((await readdir(bundles)).filter(name => /^(admin|convite|passkey)/i.test(name)).map(name => rm(new URL(name, bundles))));
+        }
         await Promise.all([
           ...names.filter(name => /^Nivel[2-9]/i.test(name)).map(name => rm(new URL(name, characters))),
           rm(demo, { recursive: true, force: true }),

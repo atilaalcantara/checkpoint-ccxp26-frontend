@@ -10,13 +10,15 @@ import EnqueteScreen from '../components/EnqueteScreen.astro';
 import ScreenInfo from '../components/ScreenInfo.astro';
 import backgroundSmall from '../assets/home-background-390.avif';
 import backgroundLarge from '../assets/home-background-520.avif';
+import ArchivedFotos from '../components/ArchivedFotos.astro';
 import assets from '../assets/official-assets.json';
+const archive = import.meta.env.PUBLIC_MODE === 'archive';
 ---
 
 <BaseLayout
-  title="Checkpoint CCXP26 — Nosso diário de aventuras"
-  description="Você encontrou o Checkpoint CCXP26! Nosso diário de aventuras na CCXP."
-  siteStatus={true}
+  title={archive ? 'Checkpoint CCXP26 — Edição 2026 (arquivo)' : 'Checkpoint CCXP26 — Nosso diário de aventuras'}
+  description={archive ? 'Edição encerrada do Checkpoint CCXP26: explore as enquetes e os resultados reais registrados entre 3 e 6 de dezembro de 2026.' : 'Você encontrou o Checkpoint CCXP26! Nosso diário de aventuras na CCXP.'}
+  siteStatus={!archive}
 >
   <div class="story" data-story>
     <main id="conteudo" tabindex="-1" aria-label="Checkpoint CCXP26">
@@ -60,15 +62,16 @@ import assets from '../assets/official-assets.json';
                 alt="Checkpoint CCXP26" loading="eager" fetchpriority="high" decoding="async" />
             </h1>
             <p class="subtitle">Nosso diário de aventuras<br />na CCXP26!</p>
+            {archive && <p class="archive-badge">Edição encerrada · explore os resultados</p>}
           </header>
 
-          <ScreenInfo title="Início" text="Somos um casal que adora viver a CCXP juntos! Criei este cantinho para a gente interagir com vocês, resolver nossas brincadeiras de casal e construir um álbum das nossas aventuras por aqui." />
+          <ScreenInfo title="Início" text={archive ? 'A CCXP26 acabou e esta é a edição histórica do Checkpoint: as enquetes e os resultados abaixo são os reais, registrados entre 3 e 6 de dezembro de 2026. Ninguém mais pode votar ou enviar fotos.' : 'Somos um casal que adora viver a CCXP juntos! Criei este cantinho para a gente interagir com vocês, resolver nossas brincadeiras de casal e construir um álbum das nossas aventuras por aqui.'} />
 
           <a class="scroll-hint" href="#enquete" data-scroll-hint>
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path d="m5 5 9 9 9-9M5 14l9 9 9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Role para participar</span>
+            <span>{archive ? 'Role para ver os resultados' : 'Role para participar'}</span>
           </a>
         </section>
       </div>
@@ -76,7 +79,7 @@ import assets from '../assets/official-assets.json';
 
       <section id="enquete" class="experience-screen chapter" aria-labelledby="poll-title">
         <div class="screen-scroll" data-screen-scroll tabindex="0" role="region" aria-label="Conteúdo de Enquete">
-          <ScreenInfo title="Enquete" text="Sabe aquelas discussões de brincadeira que todo casal tem? A gente trouxe algumas das nossas para você ajudar a colocar um ponto final nelas. Escolha seu lado!" />
+          <ScreenInfo title="Enquete" text={archive ? 'Estas foram as enquetes do casal durante a CCXP26. Os percentuais vêm dos votos registrados no Checkpoint, uma amostra pequena: não é uma pesquisa de opinião.' : 'Sabe aquelas discussões de brincadeira que todo casal tem? A gente trouxe algumas das nossas para você ajudar a colocar um ponto final nelas. Escolha seu lado!'} />
           <EnqueteScreen />
         </div>
       </section>
@@ -84,8 +87,8 @@ import assets from '../assets/official-assets.json';
 
       <section id="fotos" class="experience-screen chapter" aria-labelledby="photos-title">
         <div class="screen-scroll" data-screen-scroll tabindex="0" role="region" aria-label="Conteúdo de Fotos">
-          <ScreenInfo title="Fotos" text="Flagrou a gente pela CCXP? Mande sua foto para fazer parte da nossa aventura! Aqui aparecem as mais recentes, mas todas serão recebidas com muito carinho para formar o nosso álbum depois." />
-          <FotosScreen />
+          <ScreenInfo title="Fotos" text={archive ? 'As fotos enviadas na CCXP26 ficam guardadas no álbum do casal e não são exibidas nesta versão.' : 'Flagrou a gente pela CCXP? Mande sua foto para fazer parte da nossa aventura! Aqui aparecem as mais recentes, mas todas serão recebidas com muito carinho para formar o nosso álbum depois.'} />
+          {archive ? <ArchivedFotos /> : <FotosScreen />}
         </div>
       </section>
     </main>
@@ -96,7 +99,7 @@ import assets from '../assets/official-assets.json';
       </button>
       <div class="guide-bubble" role="status" aria-live="polite" data-guide-bubble>
         <span class="greeting">Yahaha!</span>
-        <span data-guide-text>Role para baixo e comece!</span>
+        <span data-guide-text>{archive ? 'A aventura acabou, mas dá para explorar!' : 'Role para baixo e comece!'}</span>
       </div>
     </div>
 
@@ -112,3 +115,7 @@ import assets from '../assets/official-assets.json';
   import '../scripts/progression-ui';
   import '../scripts/story-scroll';
 </script>
+
+<style>
+  .archive-badge { margin: var(--space-2) auto 0; padding: 4px 12px; width: fit-content; border: var(--stroke); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-olive-deep); font: 600 13px var(--font-ui); }
+</style>

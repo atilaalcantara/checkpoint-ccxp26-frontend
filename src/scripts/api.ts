@@ -74,7 +74,7 @@ async function request<T>(path: string, options: RequestInit = {}, identified = 
   }
 }
 
-export const api = {
+const liveApi = {
   participation: () => request<Participation>('/participation', { method: 'PUT' }, true),
   progress: () => request<Progress>('/progress'),
   results: () => request<Results>('/results', {}, true),
@@ -87,3 +87,21 @@ export const api = {
     return request<{ photoId: string; photoStatus: 'submitted'; awardedXp: number; community: Community }>('/photos', { method: 'POST', body, signal }, true);
   },
 };
+
+// Modo archive: edição encerrada. Lê só o snapshot congelado em /archive/ccxp26 e nunca escreve.
+// A escolha é estática no build (PUBLIC_MODE), então o bundle archive não contém nenhuma rota /api/v1.
+const archiveJson = <T>(file: string) => fetch(`/archive/ccxp26/${file}`).then(response => {
+  if (!response.ok) throw new ApiError(response.status, 'ARCHIVE_UNAVAILABLE', 'Os dados da edição não estão disponíveis.', null);
+  return response.json() as Promise<T>;
+});
+const ended = () => Promise.reject(new ApiError(409, 'EDITION_ENDED', 'A edição de 2026 foi encerrada.', null));
+const archiveApi: typeof liveApi = {
+  // resultsUnlocked: true abre direto os resultados, sem criar participação nem identificador.
+  participation: async () => ({ status: 'completed', requiredPollCount: 3, assignedPollCount: 0, answeredPollCount: 0, resultsUnlocked: true, photoStatus: 'submitted', polls: [] }),
+  progress: () => archiveJson<Progress>('progress.json'),
+  results: () => archiveJson<Results>('results.json'),
+  recentPhotos: async () => ({ updatedAtUtc: '2026-12-07T03:00:00Z', photos: [] }),
+  vote: ended,
+  photo: ended,
+};
+export const api = import.meta.env.PUBLIC_MODE === 'archive' ? archiveApi : liveApi;
