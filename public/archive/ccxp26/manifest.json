@@ -7,7 +7,7 @@
     "endExclusiveUtc": "2026-12-07T03:00:00Z",
     "timezone": "America/Sao_Paulo"
   },
-  "generatedAt": "2026-12-19T03:24:10.203Z",
+  "generatedAt": "2026-12-19T03:42:03.133Z",
   "source": "PostgreSQL de producao (schema checkpoint), exportacao agregada somente leitura; progresso = GET /api/v1/progress com o site encerrado",
   "application": {
     "web": {
@@ -42,10 +42,23 @@
     "Identificadores de participacao sao pseudonimos do navegador, nao pessoas, e podem incluir testes do desenvolvedor.",
     "Titulos e alternativas das enquetes refletem o estado do banco no encerramento; edicoes administrativas posteriores ao evento nao sao reconstruiveis.",
     "Amostra pequena (no maximo 4 votos por enquete): nao e pesquisa de opiniao.",
-    "Fotos nao sao publicadas; apenas a contagem agregada."
+    "Fotos publicadas com rostos borrados; a anonimizacao automatica foi revisada manualmente mas nao e garantia absoluta (rostos minusculos ao fundo nao sao identificaveis)."
   ],
+  "photos": [
+    "photos/p1.avif",
+    "photos/p2.avif",
+    "photos/p3.avif",
+    "photos/p4.avif",
+    "photos/p5.avif"
+  ],
+  "photosAnonymization": "rostos borrados (deteccao YuNet + revisao visual manual); metadados removidos; originais ficam apenas em backup privado",
   "files": {
     "results.json": "a9848f23217e2c8888fc83f65b3026b8190244a6f1fb186a13577636b4344fa8",
-    "progress.json": "f9abd7c2b27750b09fc7c12fa584bb109dd19d47a1a6a320b68bef301167e844"
+    "progress.json": "f9abd7c2b27750b09fc7c12fa584bb109dd19d47a1a6a320b68bef301167e844",
+    "photos/p1.avif": "53c9d1b82566fc921e9b51ccab4175ee7052491724f2a4b087937d62228623ff",
+    "photos/p2.avif": "1e92efabccd4498e5471c1a4badf6bb206144840023e215394b5a97dc0f93dbb",
+    "photos/p3.avif": "cbbc759667b654ed3eee0de57e67216fe159bac3d50da6e35039e7d46adedad1",
+    "photos/p4.avif": "b10208a30c2a846e9c4640fd52e7a995984ff1dadbc67193c75c20ec7f90a3c4",
+    "photos/p5.avif": "773a7c742de56a039c8577ab8f114f223c596b4115b29a85377f8df5943fd067"
   }
 }

@@ -41,6 +41,8 @@ const analyticsEnabled = import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' &&
     <h2>Fotos de outras pessoas</h2>
     <p>Envie apenas fotos nas quais você tenha direito de uso da imagem. Se houver outras pessoas reconhecíveis, é sua responsabilidade ter a permissão delas. Não envie fotos de menores de idade sem autorização do responsável.</p>
 
+    {import.meta.env.PUBLIC_MODE === 'archive' && <><h2>Edição de 2026 (arquivo)</h2><p>A edição de 2026 foi encerrada e não coleta mais fotos nem votos. As cinco fotos recebidas são exibidas apenas com os rostos borrados e sem metadados (localização, data). Os resultados das enquetes são agregados e anônimos. Para pedir a remoção de qualquer foto desta página, use o contato abaixo.</p></>}
+
     <h2>Quanto tempo guardamos</h2>
     <p>Mantemos as fotos até a conclusão do projeto do álbum, e depois as excluímos ou anonimizamos.</p>
 

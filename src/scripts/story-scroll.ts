@@ -20,7 +20,7 @@ if (story && !location.hash) {
 
 // Falas do Korok por fase; no modo archive a participação está encerrada.
 const guideLines = import.meta.env.PUBLIC_MODE === 'archive'
-  ? ['A aventura acabou, mas dá para explorar!', 'Veja como a galera votou!', 'As fotos ficaram no nosso álbum.']
+  ? ['A aventura acabou, mas dá para explorar!', 'Veja como a galera votou!', 'Os rostos nas fotos estão borrados.']
   : ['Role para baixo e comece!', 'Toque no seu lado: +1 XP!', 'Mande uma foto: +2 XP!'];
 
 function updateGuideState(): void {

@@ -47,7 +47,11 @@ jobs:
           file: Dockerfile.archive
           platforms: linux/arm64
           push: ${{ github.event_name != 'pull_request' }}
-          build-args: PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+          build-args: |
+            PUBLIC_PRIVACY_EMAIL=${{ vars.PUBLIC_PRIVACY_EMAIL }}
+            PUBLIC_ANALYTICS_ENABLED=true
+            PUBLIC_ANALYTICS_ENV=prd
+            PUBLIC_POSTHOG_TOKEN=${{ vars.POSTHOG_PROJECT_TOKEN }}
           tags: ${{ env.IMAGE }}:archive-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

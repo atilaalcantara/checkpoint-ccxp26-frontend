@@ -87,7 +87,7 @@ const archive = import.meta.env.PUBLIC_MODE === 'archive';
 
       <section id="fotos" class="experience-screen chapter" aria-labelledby="photos-title">
         <div class="screen-scroll" data-screen-scroll tabindex="0" role="region" aria-label="Conteúdo de Fotos">
-          <ScreenInfo title="Fotos" text={archive ? 'As fotos enviadas na CCXP26 ficam guardadas no álbum do casal e não são exibidas nesta versão.' : 'Flagrou a gente pela CCXP? Mande sua foto para fazer parte da nossa aventura! Aqui aparecem as mais recentes, mas todas serão recebidas com muito carinho para formar o nosso álbum depois.'} />
+          <ScreenInfo title="Fotos" text={archive ? 'As fotos enviadas na CCXP26 aparecem aqui com os rostos borrados e sem metadados, por privacidade. Os originais não são exibidos.' : 'Flagrou a gente pela CCXP? Mande sua foto para fazer parte da nossa aventura! Aqui aparecem as mais recentes, mas todas serão recebidas com muito carinho para formar o nosso álbum depois.'} />
           {archive ? <ArchivedFotos /> : <FotosScreen />}
         </div>
       </section>

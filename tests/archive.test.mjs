@@ -49,3 +49,15 @@ test('bundle archive nao contem rotas de escrita nem admin', async t => {
   assert.deepEqual(offenders, [], 'bundle referencia rotas operacionais');
   assert.equal(await stat(new URL('admin/', dist)).then(() => true, () => false), false, 'dist/admin nao deveria existir');
 });
+
+test('fotos publicadas: 5 AVIF sem EXIF/GPS, listadas no manifesto com checksum', async () => {
+  const sharp = (await import('sharp')).default;
+  assert.equal(manifest.photos.length, manifest.stats.photos);
+  for (const photo of manifest.photos) {
+    assert.ok(manifest.files[photo], `sem checksum: ${photo}`);
+    const meta = await sharp(new URL(photo, dir).pathname).metadata();
+    assert.equal(meta.format, 'heif');
+    assert.equal(meta.exif, undefined, `EXIF presente em ${photo}`);
+  }
+  assert.doesNotMatch(JSON.stringify(manifest), /gps|latitude|longitude/i);
+});
