@@ -31,3 +31,11 @@ test('adds environment and removes identifying or content-bearing event properti
 test('keeps the event absent when PostHog supplies no event', () => {
   assert.equal(sanitizeAnalyticsEvent(null, 'prd'), null);
 });
+
+test('archive: adiciona edition/mode sem reintroduzir propriedades removidas', () => {
+  const event = { event: 'section_view', properties: { section: 'enquete', title: 'x', mode: 'forjado' } };
+  const result = sanitizeAnalyticsEvent(event, 'prd', { edition: '2026', mode: 'archive' });
+  assert.equal(result.properties.edition, '2026');
+  assert.equal(result.properties.mode, 'archive');
+  assert.equal('title' in result.properties, false);
+});

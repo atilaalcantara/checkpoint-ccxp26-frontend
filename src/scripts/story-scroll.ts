@@ -18,6 +18,11 @@ if (story && !location.hash) {
   scrollTo({ top: 0, behavior: 'instant' });
 }
 
+// Falas do Korok por fase; no modo archive a participação está encerrada.
+const guideLines = import.meta.env.PUBLIC_MODE === 'archive'
+  ? ['A aventura acabou, mas dá para explorar!', 'Veja como a galera votou!', 'Os rostos nas fotos estão borrados.']
+  : ['Role para baixo e comece!', 'Toque no seu lado: +1 XP!', 'Mande uma foto: +2 XP!'];
+
 function updateGuideState(): void {
   if (!story) return;
   const participation = getParticipation();
@@ -25,7 +30,7 @@ function updateGuideState(): void {
   story.toggleAttribute('data-poll-waiting', participation?.status === 'waiting_for_polls' && !participation.polls.some(poll => !poll.answerOptionId));
   story.toggleAttribute('data-photo-submitted', participation?.photoStatus === 'submitted');
   const guideText = document.querySelector<HTMLElement>('[data-guide-text]');
-  if (guideText && story.dataset.phase === '1') guideText.textContent = story.hasAttribute('data-poll-waiting') ? 'Em breve tem mais enquetes!' : 'Toque no seu lado: +1 XP!';
+  if (guideText && story.dataset.phase === '1') guideText.textContent = story.hasAttribute('data-poll-waiting') ? 'Em breve tem mais enquetes!' : guideLines[1];
 }
 subscribeParticipation(updateGuideState);
 updateGuideState();
@@ -80,7 +85,7 @@ if (story && track && stage && !reduce.matches) {
   const chars = stage.querySelector<HTMLElement>('.character-stage');
   let bubbleAnimation: Animation | undefined;
   // Frases já existentes no texto do app, uma por fase.
-  const lines = ['Role para baixo e comece!', 'Toque no seu lado: +1 XP!', 'Mande uma foto: +2 XP!'];
+  const lines = guideLines;
 
   function openGuide(): void {
     if (!guide) return;

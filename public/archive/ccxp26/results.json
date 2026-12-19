@@ -1,0 +1,923 @@
+{
+  "asOfUtc": "2026-12-07T03:00:00Z",
+  "results": [
+    {
+      "pollId": "ebcb9d93-bf3b-4380-be24-cf973ce86c5c",
+      "title": "A expressão “Tá com fome? Mata o homem e come” existe?",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "b5bc955f-51e6-4d37-8e8a-61df43349ca7",
+          "label": "Não! Invenção! Fake News",
+          "votes": 0
+        },
+        {
+          "id": "858517e5-e270-41e8-b030-6481ef544e03",
+          "label": "Sim, é bem comum!",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "fc929c63-2b37-41b5-ab5b-81273c2d59fb",
+      "title": "Anéis de poder realmente é ruim?",
+      "totalVotes": 3,
+      "options": [
+        {
+          "id": "1023d599-cd12-464a-a3c9-273655e58262",
+          "label": "Sim!",
+          "votes": 2
+        },
+        {
+          "id": "7c635c26-67d8-4302-a51c-1158e5b81270",
+          "label": "Não!",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "746f02b9-ffe9-413f-a3da-72a763faecec",
+      "title": "A noite eu 🛏️",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "71694695-3312-4cb5-bbe3-b516f8e3d9fd",
+          "label": "Durmo fácil e rápido 😅",
+          "votes": 0
+        },
+        {
+          "id": "50e99325-f456-4d77-9c05-d4f0158691c6",
+          "label": "Demoro muito 🫩🥱",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "c4d8436b-f618-4aa9-87a3-dcbac26986c1",
+      "title": "Ao aplicar anestesia qual a palavra se usa para se referir?",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "5e5ec4c2-c233-4f06-8825-a02db7df7ebd",
+          "label": "Amortecido",
+          "votes": 0
+        },
+        {
+          "id": "12bbb5fa-7fe8-4bdd-ae43-03d3e06f5fe1",
+          "label": "Dormente",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "e19e0e89-2379-46ed-8759-87bdbd8a7238",
+      "title": "Ao ver uma caixa na rua o que você pensa que ela contém?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "5b1809f3-c026-42b3-8b72-e3cab93019b3",
+          "label": "Um pedaço humano. 💀",
+          "votes": 0
+        },
+        {
+          "id": "ff5e504d-cf6e-4ec4-ba8c-15239b2603a8",
+          "label": "Um animalzinho. 🦓",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "07f71c7f-038f-4e44-9a7a-1147ed2e9c5b",
+      "title": "A série “Carrie” de 2026 é a melhor adaptação do livro?",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "d6bd399c-dd12-41c4-ad60-4c457a16e584",
+          "label": "Sim! A melhor até agora!",
+          "votes": 0
+        },
+        {
+          "id": "e8549151-733b-43aa-827a-ed93f6019c0f",
+          "label": "Não, prefiro as outras.",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "2a38f50d-d210-4063-b487-6790a48cbd4c",
+      "title": "A última temporada de Brooklyn 99 é ruim mesmo?",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "cebb0de9-92ab-4a1d-945c-1f60c1592502",
+          "label": "Naaaaaaao!",
+          "votes": 2
+        },
+        {
+          "id": "24595494-b338-467a-a9f8-fb4ea1de31a3",
+          "label": "Infelizmente…",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "3c018ffa-08c7-49db-a731-52700e2d1ee6",
+      "title": "Da pra dar uma deitada com a namorada sem dormir?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "0c3d0600-8571-4800-8203-481a4c08475e",
+          "label": "Não! Deitou dormiu!",
+          "votes": 0
+        },
+        {
+          "id": "8ada3c61-085f-41b6-8681-0f6ff96a40c6",
+          "label": "Sim",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "2b21f9ed-4aee-4f3b-b561-7d66bcc44592",
+      "title": "Em Brooklyn 99 quem era o melhor casal?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "2e12669a-d294-42f1-b1a9-a9995d00242c",
+          "label": "Holt e Kevin",
+          "votes": 1
+        },
+        {
+          "id": "ba3b172e-3e64-4dbd-9866-35a5cbac4fb1",
+          "label": "Rosa Diaz e Pimento",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "ac937c32-83c1-4be5-8c40-7cfa38002a4f",
+      "title": "Filme dublado com legenda é certo?",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "db78eedd-2dfa-418d-89f9-3b3414ba3ac8",
+          "label": "Sim, sou surdinho🤭",
+          "votes": 0
+        },
+        {
+          "id": "89809a33-d705-4f1b-9799-5c95f245ca48",
+          "label": "Não!",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "4e2808ab-1038-43cb-a0d3-cc69322ea772",
+      "title": "Homem hétero pode escutar Laufey?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "15deb4d9-b9ba-4a1f-99d1-6bca7ace00a7",
+          "label": "Sim 🙌",
+          "votes": 0
+        },
+        {
+          "id": "9f4dd2b3-a0fd-45f7-b255-699ae766d9f5",
+          "label": "Sei não em…",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "739bc3a0-1f0d-491b-bbed-aa5a804d3b8f",
+      "title": "Instagram ou tik tok?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "96739342-d924-4b0a-a4d2-438a9d188af0",
+          "label": "Instagram",
+          "votes": 0
+        },
+        {
+          "id": "fe1bc025-6236-42f9-9300-89470207638d",
+          "label": "Tiktok",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "f582c8c4-7188-4149-b60e-bd0af45e2f95",
+      "title": "Ketchup do Madero é bom?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "f34a0c15-eeca-4c1a-9467-609cd76ee7e8",
+          "label": "Sim amo 🥰",
+          "votes": 1
+        },
+        {
+          "id": "46e45b1e-cde9-482c-b439-5d4f73c86987",
+          "label": "Eco odeio 😤",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "703ddceb-eb0f-4b57-803e-eafa981e106b",
+      "title": "Melhor filme",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "4e6d00e8-f17c-4f53-9a5f-40ff38613016",
+          "label": "Kill Bill",
+          "votes": 0
+        },
+        {
+          "id": "3063e073-73be-47df-a495-7352219d6511",
+          "label": "John Wick",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "7dc4a4ac-a367-4f98-bdee-5e67db97e263",
+      "title": "Melhor filme do tarantino",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "b35a8c41-e830-4f3f-bdba-b56766105579",
+          "label": "Kill bill",
+          "votes": 0
+        },
+        {
+          "id": "96b61a23-51c6-4a59-9535-3abcba267b32",
+          "label": "Bastardos inglórios",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "74301b10-af87-4e12-9403-70361b0ccac6",
+      "title": "Melhor final Life is Strange 1",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "24c95e77-1516-45db-bc7c-2d61ea30e135",
+          "label": "Salvar a cidade",
+          "votes": 0
+        },
+        {
+          "id": "c788261b-6bf1-4b0b-a073-9b861aad44b3",
+          "label": "Salvar a Chloe",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "6b9f36fe-1e9d-45a5-bbfa-0d6aac8128d0",
+      "title": "Onde colocar a batata palha?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "189d6a74-6b6b-4bac-86cb-d49966419832",
+          "label": "Armário 🗄️",
+          "votes": 1
+        },
+        {
+          "id": "949ef134-5cd4-40b6-9687-e35bf958111c",
+          "label": "Geladeira 🥶",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "3562baf5-f1ce-4b9f-9426-9fc94c11de41",
+      "title": "Onde vc prefere tentar sobreviver por uma semana",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "af62cca9-42bc-45ad-b16e-2e437e6db13b",
+          "label": "Raccoon city",
+          "votes": 0
+        },
+        {
+          "id": "c42f83ad-2593-41f8-836b-13339f687b3d",
+          "label": "Jurassic Park",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "dc62958c-9c8b-4445-95ef-365662693e6d",
+      "title": "O personagem Phill da série Modern Family é bom?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "5c76e373-eb52-4875-bfb0-a92903be76f7",
+          "label": "Ótimo!",
+          "votes": 1
+        },
+        {
+          "id": "b0471d4e-0b0d-4981-80f1-f2e21a001f9d",
+          "label": "Não!!!",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "7da0b462-44eb-4b87-a780-0291cb6dc2d4",
+      "title": "O que é “enfezado”?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "4b3e2fec-dfd1-46f1-9893-b9c4b32bd724",
+          "label": "Alguém com muita raiva!",
+          "votes": 1
+        },
+        {
+          "id": "f1a3de5b-0248-4a90-a329-4a108c1ef91d",
+          "label": "Alguém q n conseg cagar",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "d204a8e2-bc9c-4a47-a54f-7956e87f2e20",
+      "title": "Pipoca",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "f95f8d67-6bce-4da4-9e5f-b10a8725734e",
+          "label": "Doce",
+          "votes": 1
+        },
+        {
+          "id": "d61afd91-337d-4763-a01d-36680aa45199",
+          "label": "Salgada",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "4a2dae15-66d6-44be-ae90-929e410a0f67",
+      "title": "Pra jogar 🎮",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "a2c40a67-eb20-45bb-b18d-15341dfd131e",
+          "label": "Console 🕹️",
+          "votes": 0
+        },
+        {
+          "id": "f5455be9-b0d7-4275-9f3d-870f270f5c24",
+          "label": "Pc 💻",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "0cc41954-22c5-405f-9365-08ae699dbc3c",
+      "title": "Pra me preparar pra ccxp eu…",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "996e9a6a-93bb-43d0-9167-729d86c9aa36",
+          "label": "Me exercito o ano todo",
+          "votes": 0
+        },
+        {
+          "id": "b1c5500a-6372-4f1f-8917-a40fea005844",
+          "label": "Fico ansioso sem dormir!",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "0d2aa7dd-59ba-4f42-8464-c26d6e71526f",
+      "title": "Qual a melhor animação DreamWorks",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "c58953b8-e4cb-4ab1-95c5-22062688a925",
+          "label": "Shrek",
+          "votes": 1
+        },
+        {
+          "id": "c728cb7d-611a-43e9-b59d-60081eda10f2",
+          "label": "Como treinar seu dragão",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "1868caba-c81e-458a-ab65-1261d66be916",
+      "title": "Qual é a melhor refeição do dia",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "49d3d5c6-edd4-4ce0-bddd-e3196e3f00c9",
+          "label": "Café da manhã",
+          "votes": 0
+        },
+        {
+          "id": "d9c6ada8-6fa6-4cc8-89ed-85770c9edb25",
+          "label": "Janta",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "9e70f5b9-b616-4bc5-9871-5c2c3aff0564",
+      "title": "Qual é melhor?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "88ba92aa-4fd7-40b6-ae0a-050e47031853",
+          "label": "Fortnite",
+          "votes": 0
+        },
+        {
+          "id": "b87bff2d-961c-4d7d-bf44-033b767d4e97",
+          "label": "Arc Raiders",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "93bd367d-15b3-49e3-98b2-e31f889d6d73",
+      "title": "Qual é o jogo do ano?",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "a662a623-dbb9-4488-8f90-3cdf80fa149d",
+          "label": "Zelda : Ocarina of time",
+          "votes": 1
+        },
+        {
+          "id": "dfdb552d-a36d-49c8-bf06-e2f10a7fa363",
+          "label": "GTA 6",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "bfdd2149-c275-44ac-a177-7852776479e3",
+      "title": "Qual estilo musical é melhor?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "2dd34477-a008-4f1c-97dd-e5dbda3aadf0",
+          "label": "Jazz",
+          "votes": 0
+        },
+        {
+          "id": "9d72d00d-6fe0-445b-91a7-ebbffc73e044",
+          "label": "Rock",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "9539f1f3-7fd3-4b1b-9410-27597ef47849",
+      "title": "Qual melhor atriz desse ano",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "417878da-ac7f-4e30-810f-399d2705b7e6",
+          "label": "Zendaya",
+          "votes": 0
+        },
+        {
+          "id": "b6f91d51-1b3a-4e24-830d-9deed6732297",
+          "label": "Anne Hathaway",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "dabb3299-1256-48aa-8807-9b89854d27a2",
+      "title": "Qual melhor banda?",
+      "totalVotes": 3,
+      "options": [
+        {
+          "id": "4332d70d-7533-42f2-972d-0a4bd8efcfcb",
+          "label": "Ghost",
+          "votes": 1
+        },
+        {
+          "id": "8027c5b2-770f-41f1-bfaa-3d0e216e42de",
+          "label": "System of a Down",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "pollId": "ee09db14-fe80-4a74-9f3b-dcd88963bd8f",
+      "title": "Qual melhor caminho no undertale?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "1c22776f-23e4-426b-aa10-0a9ce0feedca",
+          "label": "Pacifista",
+          "votes": 1
+        },
+        {
+          "id": "d5f5b030-841c-487b-9d59-67a04a450743",
+          "label": "Genocida",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "97d00dbb-cb9a-45c0-8328-c8a29ac16a88",
+      "title": "Qual melhor Jogo",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "1271163e-47e2-4a79-ba4f-cf181472448f",
+          "label": "Silent Hill",
+          "votes": 0
+        },
+        {
+          "id": "16057d2c-7e1a-4960-b6cb-40db4d173750",
+          "label": "Resident Evil",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "78693e2a-9c40-45d4-be52-8d7c4ffb87b3",
+      "title": "Qual melhor Zelda moderno?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "a43df28f-5a0a-4dd1-8b45-e7c1bd8f923a",
+          "label": "Breath of the Wild",
+          "votes": 0
+        },
+        {
+          "id": "a08505ce-1679-4862-b0cf-2ddb4cb3c8c8",
+          "label": "Tears of the kingdom",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "41ffee47-1488-4c7b-a240-45b0e8828b2d",
+      "title": "Qual o melhor canal?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "0cfce634-0d60-489d-95b8-697f0b62a63a",
+          "label": "PeeWee",
+          "votes": 0
+        },
+        {
+          "id": "69f31b14-ab65-4b5c-a02c-29eefab6b2da",
+          "label": "Coisa de Nerd",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "a2b3ed63-7d7e-4a22-bbed-c58b903c4eab",
+      "title": "Qual o melhor casal",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "e58fc98d-5b80-4186-bd35-8d110d9563f3",
+          "label": "Mário e Peach",
+          "votes": 1
+        },
+        {
+          "id": "ebb94114-2654-4188-8aad-588c09c6e9fd",
+          "label": "Max e Chloe",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "5659ccec-7e9a-43bb-abaa-fb780d9e558d",
+      "title": "Qual o melhor filme desse ano( entre esses)",
+      "totalVotes": 4,
+      "options": [
+        {
+          "id": "b086e78e-a47c-47b6-824b-7b4f0cb128e7",
+          "label": "Resident Evil",
+          "votes": 4
+        },
+        {
+          "id": "8f4cfd75-f995-47da-8af8-1792f10a23c6",
+          "label": "Evil dead burn",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "f35b52c2-1cda-4e0b-b271-5c54338efae0",
+      "title": "Qual o melhor herói",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "194c87b9-6f65-4d31-9ca6-25cae0b58699",
+          "label": "Batman",
+          "votes": 0
+        },
+        {
+          "id": "a8b5d9bd-c5ba-4f23-8b97-8a7773ef76fa",
+          "label": "Homem-aranha",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "51e94d23-dd0c-4c23-bf66-5d190f2794ff",
+      "title": "Qual o melhor homem aranha?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "2f75512c-dd2e-47b5-83ba-75dfd3bd7495",
+          "label": "Tobey",
+          "votes": 1
+        },
+        {
+          "id": "defec241-d889-4787-bdb4-4abc93775cc3",
+          "label": "Andrew",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "34b2b347-57af-42f4-835e-e4afcace8fec",
+      "title": "Qual o melhor pai?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "05de6a93-0257-4aee-b3be-a3d46beab9f2",
+          "label": "Sam Bridges (DS)",
+          "votes": 0
+        },
+        {
+          "id": "cad20295-33d7-4a8f-9ddf-054cc9eebc68",
+          "label": "Lee (Telltale TWD)",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "ef37e781-0642-4ec2-82b3-710efe7f6d0a",
+      "title": "Qual o melhor universo",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "4aa843b2-0585-49bf-ac6c-214c9a91ecd6",
+          "label": "O senhor dos anéis",
+          "votes": 0
+        },
+        {
+          "id": "dcadf8a4-e0ae-4619-a0b3-2c00ffcffbbf",
+          "label": "The Witcher",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "0e1e587a-78c6-4353-bea9-c1934a96dda3",
+      "title": "Qual poder vc teria",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "d5bd61f8-4143-41af-8820-464b2efb053c",
+          "label": "Invisibilidade",
+          "votes": 0
+        },
+        {
+          "id": "dde6db0d-a688-4e99-8f7a-aaaecee345cc",
+          "label": "Falar com animais",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "ab7bbcc0-b5fa-4a4b-9f5d-b292e41411a3",
+      "title": "Qual série é melhor?",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "e512d0da-491c-4987-8e64-a92daeb5e01d",
+          "label": "Modern Family",
+          "votes": 1
+        },
+        {
+          "id": "566b161e-e43d-415f-82e6-6711d893b903",
+          "label": "The office",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "c63d712a-665f-4279-8844-4a3df5db1897",
+      "title": "Quem é mais mão de vaca",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "add9f419-7433-4881-bb1e-a030ec6882a0",
+          "label": "Gollum",
+          "votes": 0
+        },
+        {
+          "id": "ad27d7cf-c0d6-45fb-858e-f7e92e18f3f9",
+          "label": "Smaug",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "74407d18-b4ea-47e6-ac19-0c8dce2cb0b3",
+      "title": "Quem é mais marcante (RDR)",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "10c5c08f-b2ea-4eac-b955-7b18b4a3f71f",
+          "label": "Jhon Marston",
+          "votes": 0
+        },
+        {
+          "id": "ac1f1f41-5026-499a-9d18-be2fed79cb3d",
+          "label": "Arthur Morgan",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "9e907d6f-75dd-4ef2-8d6c-20c6baffddd8",
+      "title": "Quem é o mais bonitão",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "4b4ed89d-f84c-4dcc-a8c6-61dbb36d3bd8",
+          "label": "Legolas (Lotr)",
+          "votes": 1
+        },
+        {
+          "id": "8d8401d7-dec6-4b7a-885e-2b5204cc75a5",
+          "label": "Dean Winchester (Sn)",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "ec96cbb7-4d1b-4115-a98b-bb2fe76d58b7",
+      "title": "Quem é o melhor",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "df42d27b-7c16-4f27-aa02-5219ca72cc6d",
+          "label": "Aragorn",
+          "votes": 1
+        },
+        {
+          "id": "af0f8dcb-c605-4353-bc81-f2ba192491a0",
+          "label": "Geralt de Rívia",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "4a3532fd-5f39-427c-a343-1d8bf1c8e168",
+      "title": "Quem é o melhor diretor",
+      "totalVotes": 2,
+      "options": [
+        {
+          "id": "57caed08-5ae5-4720-8fc4-dcce02d9c411",
+          "label": "Tarantino",
+          "votes": 1
+        },
+        {
+          "id": "b1c6dab2-2b55-4324-9f84-85bc9c23a789",
+          "label": "C. Nolan",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "95f29229-7613-42ef-a2e0-25a4e93f15fe",
+      "title": "Quem é o melhor vilão",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "0067324a-ebd0-402d-8b28-1ccfe58982c4",
+          "label": "Coringa-Heath Ledger",
+          "votes": 0
+        },
+        {
+          "id": "acf96a5b-a320-45ad-ae78-f86f461db7d4",
+          "label": "Thanos MCU",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "27281da5-7667-4cbc-af23-31dce4c35797",
+      "title": "Quem ganharia em uma luta?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "c58ff778-4bff-4287-af57-03e38eb54d2e",
+          "label": "Arthur Morgan",
+          "votes": 0
+        },
+        {
+          "id": "8a527b22-9596-4f3c-97ed-3150465a4cda",
+          "label": "Joel Miller",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "6d7509af-5ab3-489f-b48d-34395aa5825d",
+      "title": "Quem tem que pagar o dote para o casamento?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "59ef757f-c3ea-4834-8aa0-d200293e9601",
+          "label": "Esposa",
+          "votes": 1
+        },
+        {
+          "id": "a22ecabb-5e40-416e-88f8-a5b0f6cf1eb7",
+          "label": "Esposo",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "d892f799-2add-4a6f-98bd-b124c84b3a2c",
+      "title": "Quem vc prefere enfrentar",
+      "totalVotes": 0,
+      "options": [
+        {
+          "id": "8955e516-af10-4c5f-b148-37a3c8c9a610",
+          "label": "Carrie",
+          "votes": 0
+        },
+        {
+          "id": "02ab1065-beaf-469d-b59a-2a8089509a25",
+          "label": "Pennywise",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "09f2246a-135f-4b07-85d8-8484ac111c69",
+      "title": "Robert Pattinson foi uma boa escolha para o papel de 007?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "317f1104-09c5-4c1d-81d4-1c86e4418969",
+          "label": "Sim!",
+          "votes": 0
+        },
+        {
+          "id": "992c3ad6-1511-4efc-b305-8763edf38f5d",
+          "label": "Não!",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "pollId": "2a399a1c-b046-4bd5-bf5c-6d6e39e052d0",
+      "title": "Trazer RDJ de volta pra vingadores é certo?",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "ef8b77c7-8656-467c-8148-dd59cf28ab00",
+          "label": "Não! Vai descansar!",
+          "votes": 1
+        },
+        {
+          "id": "f8ee2aac-3fa2-4d55-9b25-d85379647d7f",
+          "label": "Sim! Ele dá conta!!!",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "pollId": "96bc3cf8-1537-45a6-abfd-26beeb37a355",
+      "title": "Vc sabe quem é Prilili? 🤨",
+      "totalVotes": 1,
+      "options": [
+        {
+          "id": "252d0ce3-20d5-4e1c-bea9-f7f96d49562f",
+          "label": "Sim ✨🤭🧚",
+          "votes": 0
+        },
+        {
+          "id": "eda7d8f1-1f9f-467a-848e-1a644463fdbd",
+          "label": "Não.",
+          "votes": 1
+        }
+      ]
+    }
+  ]
+}

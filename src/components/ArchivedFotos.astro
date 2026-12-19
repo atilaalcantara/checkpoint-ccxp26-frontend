@@ -1,0 +1,28 @@
+---
+// Fotos da edicao 2026 com rostos borrados e sem metadados (ver docs/archive/ADR-0001 e manifest.photosAnonymization).
+import assets from '../assets/official-assets.json';
+import manifest from '../../public/archive/ccxp26/manifest.json';
+import SectionHeader from './SectionHeader.astro';
+import Polaroid from './Polaroid.astro';
+---
+
+<div class="fotos-screen page-container">
+  <SectionHeader icon={assets.cameraFotos} title="Fotos" subtitle="Flagras enviados na CCXP26, com os rostos borrados." titleId="photos-title" />
+  <div class="section-content archived-photos">
+    <div class="photo-strip" role="group" aria-label="Fotos enviadas durante a CCXP26 (deslize para os lados)" tabindex="0">
+      {manifest.photos.map((file, index) => (
+        <div class="strip-item"><Polaroid src={`/archive/ccxp26/${file}`} alt={`Foto ${index + 1} de ${manifest.photos.length} enviada por um visitante durante a CCXP26; rostos borrados por privacidade`} /></div>
+      ))}
+    </div>
+    <p class="archived-note">{manifest.stats.photos} fotos recebidas. Rostos borrados e metadados removidos.</p>
+  </div>
+</div>
+
+<style>
+  .fotos-screen { display: flex; flex-direction: column; min-height: 100%; container-type: inline-size; }
+  .archived-photos { display: grid; align-content: center; gap: var(--space-4); flex: 1; min-width: 0; }
+  .photo-strip { display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-3) var(--space-4); scrollbar-width: thin; }
+  .photo-strip:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .strip-item { flex: 0 0 min(66cqw, 250px); scroll-snap-align: center; }
+  .archived-note { margin: 0; text-align: center; font-size: 14px; color: var(--color-text); }
+</style>

@@ -34,7 +34,7 @@ async function enableAnalytics() {
       person_profiles: 'never',
       property_denylist: ['$ip', '$geoip_city_name', '$geoip_country_name', '$geoip_country_code', '$geoip_continent_name', '$geoip_continent_code', '$geoip_postal_code', '$geoip_time_zone'],
       respect_dnt: true,
-      before_send: event => sanitizeAnalyticsEvent(event, environment),
+      before_send: event => sanitizeAnalyticsEvent(event, environment, import.meta.env.PUBLIC_MODE === 'archive' ? { edition: '2026', mode: 'archive' } : {}),
     });
     client = posthog;
     if (posthog.has_opted_out_capturing()) {

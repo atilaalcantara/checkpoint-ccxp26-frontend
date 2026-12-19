@@ -11,7 +11,10 @@
     "optimize:assets": "node scripts/optimize-assets.mjs && node scripts/prepare-official-assets.mjs && node scripts/prepare-demo-photos.mjs && node scripts/cleanup-legacy-image-assets.mjs && node scripts/cleanup-webp-delivery.mjs",
     "optimize:background": "node scripts/optimize-assets.mjs",
     "prepare:official-assets": "node scripts/prepare-official-assets.mjs",
-    "prepare:demo-photos": "node scripts/prepare-demo-photos.mjs"
+    "prepare:demo-photos": "node scripts/prepare-demo-photos.mjs",
+    "verify:archive": "node scripts/verify-archive.mjs",
+    "build:archive": "PUBLIC_MODE=archive node scripts/verify-archive.mjs && PUBLIC_MODE=archive astro check && PUBLIC_MODE=archive astro build",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "astro": "^7.4.7",
