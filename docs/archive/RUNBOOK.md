@@ -7,6 +7,12 @@ Domínio: `ccxp26.atilaalcantara.com` → nginx-proxy → container `checkpoint-
 2. `node scripts/archive-snapshot.mjs snapshot-raw.json progress-raw.json && npm run verify:archive`.
 3. Commitar `public/archive/ccxp26/` e publicar. O build falha se o manifesto não bater.
 
+## Regenerar as fotos anonimizadas
+Originais ficam só no backup privado. `finalization/scripts/06-anonymize-photos.py <dir> yunet.onnx <saida>` (borra rostos, remove metadados; **revise visualmente todas as fotos**, o detector perde rostos de perfil/cortados e há caixas manuais no script) e depois `node scripts/archive-photos.mjs <saida>` + `node scripts/archive-snapshot.mjs ...` (o manifesto recebe os checksums; o build falha se divergir).
+
+## Analytics (arquivo)
+Build com `PUBLIC_ANALYTICS_ENABLED=true PUBLIC_ANALYTICS_ENV=prd PUBLIC_POSTHOG_TOKEN=<token>` (o CI injeta). No PostHog, filtre `mode = archive` para ver só o pós-evento. Eventos só saem após consentimento; o PostHog descarta user agents de bot (testes headless precisam de UA comum).
+
 ## Rollback do archive
 - Container anterior preservado: `docker stop checkpoint-web && docker rename checkpoint-web checkpoint-web-archive-bad && docker rename checkpoint-web-pre-archive checkpoint-web && docker start checkpoint-web` (volta ao front live; **sem API ele só mostra o app sem dados**; ligue a API abaixo).
 - Archive anterior: `docker run -d --name checkpoint-web --restart unless-stopped --network shared-net --memory 64m --cpus 0.25 ghcr.io/atilaalcantara/checkpoint-web:archive-<sha>`.
